@@ -29,7 +29,7 @@ export const ui = {
   tools: { en: "Quick tools", ur: "فوری ٹولز", roman: "Quick tools" },
   navUniversities: { en: "Universities", ur: "یونیورسٹیاں", roman: "Universities" },
   uniTitle: { en: "Top 24 universities + fees", ur: "ٹاپ 24 یونیورسٹیاں + فیس", roman: "Top 24 universities + fees" },
-  uniSub: { en: "Official links only. Fees are published examples — confirm your exact programme fee before paying.", ur: "صرف سرکاری لنکس۔ فیس شائع شدہ مثالیں ہیں — ادائیگی سے پہلے اپنے پروگرام کی درست فیس تصدیق کریں۔", roman: "Sirf official links. Fees published examples hain — payment se pehle apne programme ki exact fee confirm karein." },
+  uniSub: { en: "Official links only. Confirm exact fees before paying.", ur: "صرف سرکاری لنکس۔ فیس شائع شدہ مثالیں ہیں — ادائیگی سے پہلے اپنے پروگرام کی درست فیس تصدیق کریں۔", roman: "Sirf official links. Fees published examples hain — payment se pehle apne programme ki exact fee confirm karein." },
   uniSearch: { en: "Search university or city", ur: "یونیورسٹی یا شہر تلاش کریں", roman: "University ya city search karein" },
   all: { en: "All", ur: "سب", roman: "Sab" },
   budget: { en: "Budget / year", ur: "بجٹ / سال", roman: "Budget / year" },
@@ -67,7 +67,7 @@ export const ui = {
   },
   journeyTitle: { en: "The 8-step journey", ur: "آٹھ مراحل کا سفر", roman: "8-step safar" },
   journeySub: {
-    en: "Tap a step. See what to do, and the mistake to avoid.",
+    en: "Tap a step for details.",
     ur: "کسی مرحلے پر ٹیپ کریں۔ دیکھیں کیا کرنا ہے اور کس غلطی سے بچنا ہے۔",
     roman: "Kisi step par tap karein. Dekhein kya karna hai, aur kis ghalti se bachna hai.",
   },
