@@ -137,8 +137,8 @@ export default function Universities({ lang }: { lang: Locale }) {
       </div>
 
       {list.length > 6 ? (
-        <button type="button" className="see-more" aria-expanded={showAll} onClick={() => setShowAll((v) => !v)}>
-          {showAll ? "Show less ↑" : `See all ${list.length} universities ↓`}
+        <button type="button" className="see-more" aria-expanded={showAll} onClick={() => { const next = !showAll; setShowAll(next); if (!next) document.getElementById("universities")?.scrollIntoView({ behavior: "smooth" }); }}>
+          {showAll ? ({en:"Show less ↑",ur:"کم دکھائیں ↑",roman:"Kam dikhayein ↑"}[lang]) : ({en:`See all ${list.length} universities ↓`,ur:`تمام ${list.length} یونیورسٹیاں دیکھیں ↓`,roman:`Tamam ${list.length} universities dekhein ↓`}[lang])}
         </button>
       ) : null}
 

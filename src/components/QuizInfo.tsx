@@ -35,7 +35,7 @@ export function Quiz({ lang, answers, best, onAnswer, onReset }: QuizProps) {
       <div className="progress-row">
         <span>
           {ui.score[lang]}: {score}/{quiz.length} · {ui.best[lang]}: {best}/{quiz.length}
-          {answered > 0 ? ` · ${answered}/${quiz.length}` : ""}
+          {answered > 0 ? ` · ${{en:"answered",ur:"جواب دیے",roman:"jawab diye"}[lang]} ${answered}/${quiz.length}` : ""}
         </span>
         <button type="button" className="text-btn" onClick={onReset}>
           {ui.reset[lang]}

@@ -1344,3 +1344,9 @@ body { line-height: 1.55; }
 /* ---------- Panel spacing fix v9 (specificity) ---------- */
 main .section.panel-section { padding-block: .4rem; }
 main .section { padding-block: clamp(.9rem, 2.5vw, 1.5rem); }
+
+/* ---------- E2E QA fixes v10 ---------- */
+main .section { scroll-margin-top: 96px; }
+.icon-btn.active { background: none; }
+.fade-up { animation-duration: .45s; }
+@keyframes fadeUp { from { opacity: .35; transform: translateY(8px); } to { opacity: 1; transform: none; } }

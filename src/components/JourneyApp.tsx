@@ -120,6 +120,12 @@ export default function JourneyApp() {
       const panel = target instanceof HTMLDetailsElement ? target : target?.querySelector<HTMLDetailsElement>("details.panel") ?? target?.closest("details");
       if (panel) panel.open = true;
     };
+    if (window.location.hash) {
+      const target = document.querySelector(window.location.hash);
+      const panel = target instanceof HTMLDetailsElement ? target : target?.querySelector<HTMLDetailsElement>("details.panel") ?? target?.closest("details");
+      if (panel) panel.open = true;
+      window.setTimeout(() => target?.scrollIntoView(), 60);
+    }
     document.addEventListener("click", openPanel);
     return () => document.removeEventListener("click", openPanel);
   }, []);
