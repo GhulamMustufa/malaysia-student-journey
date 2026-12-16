@@ -46,7 +46,7 @@ function parseSaved(raw: string | null): SavedState {
     const parsed = JSON.parse(raw) as Partial<SavedState>;
     return {
       lang: isLocale(parsed.lang) ? parsed.lang : "en",
-      theme: parsed.theme === "dark" ? "dark" : "light",
+      theme: "light", /* Default is always light on load; dark is a per-visit toggle. */
       completed: Array.isArray(parsed.completed) ? parsed.completed : [],
       checklist: Array.isArray(parsed.checklist) ? parsed.checklist : [],
       quizAnswers:
