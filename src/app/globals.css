@@ -1340,3 +1340,7 @@ body { line-height: 1.55; }
 .panel-summary small { margin-top: .15rem; }
 .hero { padding-bottom: 1rem; }
 .site-footer { margin-top: 1.5rem; }
+
+/* ---------- Panel spacing fix v9 (specificity) ---------- */
+main .section.panel-section { padding-block: .4rem; }
+main .section { padding-block: clamp(.9rem, 2.5vw, 1.5rem); }
