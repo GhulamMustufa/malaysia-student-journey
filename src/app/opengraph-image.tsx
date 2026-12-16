@@ -61,7 +61,7 @@ export default function OpenGraphImage() {
             fontFamily: "Arial, sans-serif",
           }}
         >
-          Malaysia Student Journey · malaysia-student.ghulam-mustafa.com
+          Malaysia Student Journey · guide.ghulam-mustafa.com
         </div>
       </div>
     ),

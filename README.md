@@ -2,7 +2,7 @@
 
 A free, interactive, mobile-first guide that helps international students understand the Malaysia student visa journey — from choosing a university to Student Pass endorsement — in **English, Urdu (اردو, RTL) and Roman Urdu**.
 
-Live domain (planned): <https://malaysia-student.ghulam-mustafa.com>
+Live domain (planned): <https://guide.ghulam-mustafa.com>
 
 ## What it includes
 
@@ -70,7 +70,7 @@ Requires Node.js 20.9+.
 
 1. Push this repo to GitHub.
 2. In Vercel, **Add New → Project** and import the repository. Framework preset: **Next.js** (auto-detected). No environment variables are needed.
-3. Deploy, then add the custom domain `malaysia-student.ghulam-mustafa.com` under **Project → Settings → Domains** and create the DNS record Vercel shows (typically a `CNAME` to `cname.vercel-dns.com`) at the domain registrar.
+3. Deploy, then add the custom domain `guide.ghulam-mustafa.com` under **Project → Settings → Domains** and create the DNS record Vercel shows (typically a `CNAME` to `cname.vercel-dns.com`) at the domain registrar.
 4. If the final domain differs, update `SITE_URL` in `src/lib/content.ts` (used for canonical URL, Open Graph, robots and sitemap) and redeploy.
 
 ## Content maintenance — read before editing facts

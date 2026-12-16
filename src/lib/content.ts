@@ -7,7 +7,7 @@ export const LOCALES: { id: Locale; label: string; dir: "ltr" | "rtl" }[] = [
   { id: "roman", label: "Roman", dir: "ltr" },
 ];
 
-export const SITE_URL = "https://malaysia-student.ghulam-mustafa.com";
+export const SITE_URL = "https://guide.ghulam-mustafa.com";
 export const LAST_CHECKED = "16 Dec 2026";
 
 export const ui = {
