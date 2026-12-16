@@ -1350,3 +1350,40 @@ main .section { scroll-margin-top: 96px; }
 .icon-btn.active { background: none; }
 .fade-up { animation-duration: .45s; }
 @keyframes fadeUp { from { opacity: .35; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+/* ---------- Design A · Teal Editorial (contrast-improved) v11 ---------- */
+:root {
+  --page-bg: #faf9f6; --text: #14201a; --muted: #46564c;
+  --gold: #0a4f40; --gold-soft: #0c5b4c; --gold-text: #0a4f40;
+  --ivory: #14201a; --navy: #14201a; --navy-2: #ffffff; --navy-3: #f1efe7;
+  --border: #d9d5c7; --card: #ffffff; --card-hover: #f4f2ea;
+  --header-bg: rgba(250, 249, 246, .96);
+}
+.app[data-theme="dark"] {
+  --page-bg: #101613; --text: #eef3f0; --muted: #b9c6be;
+  --gold: #4cc2a0; --gold-soft: #6fd3b4; --gold-text: #6fd3b4;
+  --ivory: #eef3f0; --navy: #101613; --navy-2: #18201c; --navy-3: #1f2924;
+  --border: #33413a; --card: #18201c; --card-hover: #1f2924;
+  --header-bg: rgba(16, 22, 19, .96);
+}
+body, .app { background: var(--page-bg); color: var(--text); }
+.btn-gold { background: var(--gold); color: #ffffff; border: 1px solid var(--gold); box-shadow: none; }
+.app[data-theme="dark"] .btn-gold { color: #08120e; }
+.btn-ghost { background: transparent; color: var(--text); border: 1px solid var(--border); box-shadow: none; }
+.panel, .uni-card, .info-card, .life-card, .link-card, .stage-detail, .wizard-card, .quiz-card, .check-item, .faq-item, .tools-row a {
+  border: 1px solid var(--border); border-radius: 12px; box-shadow: none; background: var(--card);
+}
+.stage-grid { border: 1px solid var(--border); border-radius: 12px; overflow: hidden; background: var(--card); }
+.stage-card { border-radius: 0; box-shadow: none; }
+.stage-num, .uni-short { color: #b35a1e; }
+.app[data-theme="dark"] .stage-num, .app[data-theme="dark"] .uni-short { color: #eda96b; }
+.uni-fee, .timeline-date { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+.eyebrow, .uni-type, .brand-mark { color: var(--gold-text); }
+.skyline { display: none; }
+.progress-fill, .quiz-progress span { background: var(--gold); }
+.lang-toggle button.active { background: var(--gold); color: #ffffff; }
+.app[data-theme="dark"] .lang-toggle button.active { color: #08120e; }
+.icon-btn.active span { background: var(--gold); border-color: var(--gold); color: #ffffff; }
+.app[data-theme="dark"] .icon-btn.active span { color: #08120e; }
+.site-footer { background: var(--navy-3); }
+h1, h2, .brand strong, .drawer-head strong { letter-spacing: -.01em; }
