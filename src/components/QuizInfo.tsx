@@ -22,7 +22,7 @@ export function Quiz({ lang, answers, best, onAnswer, onReset }: QuizProps) {
 
   return (
     <section id="quiz" className="section panel-section" aria-labelledby="quiz-title">
-      <details className="panel">
+      <details className="panel" name="msj-panels">
         <summary className="panel-summary">
           <span>
             <h2 id="quiz-title">{ui.quizTitle[lang]}</h2>
@@ -53,7 +53,7 @@ export function InfoFaqLinks({ lang }: { lang: Locale }) {
   return (
     <>
       <section className="section panel-section" aria-labelledby="good-title">
-        <details className="panel">
+        <details className="panel" name="msj-panels">
           <summary className="panel-summary"><span><h2 id="good-title">{ui.goodTitle[lang]}</h2><small>{ui.goodSub[lang]}</small></span><span className="panel-plus" aria-hidden="true">+</span></summary>
           <div className="panel-body">
         <div className="card-grid">
@@ -77,12 +77,12 @@ export function InfoFaqLinks({ lang }: { lang: Locale }) {
       </section>
 
       <section id="life" className="section panel-section" aria-labelledby="life-title">
-        <details className="panel">
+        <details className="panel" name="msj-panels">
           <summary className="panel-summary"><span><h2 id="life-title">{ui.lifeTitle[lang]}</h2><small>{ui.lifeSub[lang]}</small></span><span className="panel-plus" aria-hidden="true">+</span></summary>
           <div className="panel-body">
         <div className="life-grid">
           {lifeCards.map((card) => (
-            <details key={card.id} className="life-card">
+            <details key={card.id} className="life-card" name="msj-life">
               <summary>
                 <span>{card.title[lang]}</span>
                 <small>{card.summary[lang]}</small>
@@ -100,12 +100,12 @@ export function InfoFaqLinks({ lang }: { lang: Locale }) {
       </section>
 
       <section id="faq" className="section panel-section" aria-labelledby="faq-title">
-        <details className="panel">
+        <details className="panel" name="msj-panels">
           <summary className="panel-summary"><span><h2 id="faq-title">{ui.faqTitle[lang]}</h2></span><span className="panel-plus" aria-hidden="true">+</span></summary>
           <div className="panel-body">
         <div className="faq-list">
           {faqs.map((item) => (
-            <details key={item.id} className="faq-item">
+            <details key={item.id} className="faq-item" name="msj-faq">
               <summary>{item.q[lang]}</summary>
               <p>{item.a[lang]}</p>
             </details>
@@ -116,7 +116,7 @@ export function InfoFaqLinks({ lang }: { lang: Locale }) {
       </section>
 
       <section className="section panel-section" aria-labelledby="links-title">
-        <details className="panel">
+        <details className="panel" name="msj-panels">
           <summary className="panel-summary"><span><h2 id="links-title">{ui.linksTitle[lang]}</h2><small>{ui.linksSub[lang]}</small></span><span className="panel-plus" aria-hidden="true">+</span></summary>
           <div className="panel-body">
         <ul className="link-grid">

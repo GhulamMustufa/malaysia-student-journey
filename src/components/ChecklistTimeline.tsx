@@ -15,7 +15,7 @@ export function Checklist({ lang, checked, onToggle, onReset }: ChecklistProps) 
   const pct = Math.round((checked.length / checklist.length) * 100);
   return (
     <section id="checklist" className="section panel-section" aria-labelledby="checklist-title">
-      <details className="panel">
+      <details className="panel" name="msj-panels">
         <summary className="panel-summary">
           <span>
             <h2 id="checklist-title">{ui.checklistTitle[lang]}</h2>
@@ -100,7 +100,7 @@ export function Timeline({ lang }: { lang: Locale }) {
 
   return (
     <section id="timeline" className="section panel-section" aria-labelledby="timeline-title">
-      <details className="panel">
+      <details className="panel" name="msj-panels">
         <summary className="panel-summary">
           <span>
             <h2 id="timeline-title">{ui.timelineTitle[lang]}</h2>
