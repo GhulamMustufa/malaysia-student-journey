@@ -88,6 +88,7 @@ export default function JourneyApp() {
   }, [state]);
 
   const [selectedStage, setSelectedStage] = useState("choose");
+  const [drawerOpen, setDrawerOpen] = useState(false);
 
   const lang = state.lang;
   const dir = LOCALES.find((l) => l.id === lang)?.dir ?? "ltr";
@@ -211,7 +212,42 @@ export default function JourneyApp() {
         >
           <span aria-hidden="true">{state.theme === "dark" ? "☀" : "☾"}</span>
         </button>
+        <button type="button" className="menu-btn" aria-label="Menu" aria-expanded={drawerOpen} onClick={() => setDrawerOpen(true)}>
+          <span aria-hidden="true">☰</span>
+        </button>
       </header>
+
+      {drawerOpen && <button type="button" className="drawer-overlay" aria-label="Close menu" onClick={() => setDrawerOpen(false)} />}
+      <aside className={`drawer${drawerOpen ? " open" : ""}`} aria-hidden={!drawerOpen}>
+        <div className="drawer-head">
+          <strong>Malaysia Student Journey</strong>
+          <button type="button" className="drawer-close" aria-label="Close menu" onClick={() => setDrawerOpen(false)}>✕</button>
+        </div>
+        <nav className="drawer-nav" aria-label="Sections">
+          {[
+            ["#journey", ui.navJourney[lang]],
+            ["#universities", ui.navUniversities[lang]],
+            ["#wizard", ui.whereAmI[lang]],
+            ["#checklist", ui.navChecklist[lang]],
+            ["#timeline", ui.navTimeline[lang]],
+            ["#quiz", ui.navQuiz[lang]],
+            ["#life", ui.navLife[lang]],
+            ["#faq", ui.navFaq[lang]],
+          ].map(([href, label]) => (
+            <a key={href} href={href} onClick={() => setDrawerOpen(false)}>{label}</a>
+          ))}
+        </nav>
+        <div className="drawer-controls">
+          <div className="lang-toggle" role="group" aria-label={ui.language[lang]}>
+            {LOCALES.map((locale) => (
+              <button key={locale.id} type="button" aria-pressed={lang === locale.id} className={lang === locale.id ? "active" : undefined} onClick={() => setState((st) => ({ ...st, lang: locale.id }))}>{locale.label}</button>
+            ))}
+          </div>
+          <button type="button" className="theme-toggle" aria-label={ui.theme[lang]} aria-pressed={state.theme === "dark"} onClick={() => setState((st) => ({ ...st, theme: st.theme === "dark" ? "light" : "dark" }))}>
+            <span aria-hidden="true">{state.theme === "dark" ? "☀" : "☾"}</span>
+          </button>
+        </div>
+      </aside>
 
       <main id="main">
         <section className="hero" id="top">
@@ -297,12 +333,6 @@ export default function JourneyApp() {
         <p className="footer-small">{ui.footerDisclaimer[lang]}</p>
         <p className="footer-small">{ui.lastChecked[lang]}</p>
       </footer>
-      <nav className="bottom-nav" aria-label={ui.tools[lang]}>
-        <a href="#journey">{ui.navJourney[lang]}</a>
-        <a href="#universities">{ui.navUniversities[lang]}</a>
-        <a href="#wizard">{ui.whereAmI[lang]}</a>
-        <a href="#quiz">{ui.navQuiz[lang]}</a>
-      </nav>
     </div>
   );
 }

@@ -1228,3 +1228,51 @@ body { line-height: 1.55; }
   .tools-row { gap: .5rem; }
   .tools-row a { font-size: .84rem; padding-inline: .2rem; }
 }
+
+/* ---------- Mobile drawer navigation v6 ---------- */
+.menu-btn { display: none; }
+.drawer, .drawer-overlay { display: none; }
+@media (max-width: 820px) {
+  .site-nav, .site-header .lang-toggle, .site-header .theme-toggle, .bottom-nav { display: none !important; }
+  .site-header { flex-wrap: nowrap; justify-content: space-between; }
+  .brand small { display: none; }
+  .menu-btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 46px; height: 46px; border-radius: 999px; flex: none;
+    border: 1px solid var(--border); background: var(--card); color: var(--text);
+    font-size: 1.25rem; cursor: pointer;
+  }
+  .app { padding-bottom: 0; }
+  .drawer-overlay {
+    display: block; position: fixed; inset: 0; z-index: 90;
+    background: rgba(5, 8, 14, .55); border: 0; cursor: pointer;
+  }
+  .drawer {
+    display: flex; flex-direction: column; gap: 1.2rem;
+    position: fixed; top: 0; bottom: 0; inset-inline-end: 0; z-index: 100;
+    width: min(84vw, 320px); padding: 1.2rem;
+    background: var(--page-bg); color: var(--text);
+    border-inline-start: 1px solid var(--border);
+    box-shadow: -18px 0 50px rgba(0,0,0,.25);
+    transform: translateX(105%); transition: transform .28s ease;
+    visibility: hidden;
+  }
+  [dir="rtl"] .drawer { transform: translateX(-105%); box-shadow: 18px 0 50px rgba(0,0,0,.25); }
+  .drawer.open { transform: translateX(0); visibility: visible; }
+  .drawer-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+  .drawer-head strong { font-family: "Playfair Display", Georgia, serif; font-size: 1.05rem; }
+  .drawer-close {
+    width: 44px; height: 44px; border-radius: 999px; flex: none; cursor: pointer;
+    border: 1px solid var(--border); background: var(--card); color: var(--text); font-size: 1rem;
+  }
+  .drawer-nav { display: flex; flex-direction: column; }
+  .drawer-nav a {
+    padding: .95rem .4rem; min-height: 52px; display: flex; align-items: center;
+    color: var(--text); text-decoration: none; font-weight: 650; font-size: 1.02rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .drawer-nav a:active { color: var(--gold-text); }
+  .drawer-controls { display: flex; align-items: center; gap: .8rem; margin-top: auto; }
+  .section { scroll-margin-top: 84px; }
+  .uni-filters { top: 70px; }
+}
