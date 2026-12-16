@@ -57,7 +57,7 @@ export default function Universities({ lang }: { lang: Locale }) {
         />
         <label>
           {ui.budget[lang]}
-          <select value={budget} onChange={(e) => setBudget(Number(e.target.value))}>
+          <select aria-label={ui.budget[lang]} value={budget} onChange={(e) => setBudget(Number(e.target.value))}>
             <option value={0}>{ui.all[lang]}</option>
             {BUDGETS.map((b) => (
               <option key={b.max} value={b.max}>{b.label}</option>
@@ -66,7 +66,7 @@ export default function Universities({ lang }: { lang: Locale }) {
         </label>
         <label>
           {ui.field[lang]}
-          <select value={field} onChange={(e) => setField(e.target.value)}>
+          <select aria-label={ui.field[lang]} value={field} onChange={(e) => setField(e.target.value)}>
             <option value="">{ui.all[lang]}</option>
             {FIELDS.map((f) => (
               <option key={f} value={f}>{f}</option>
@@ -75,7 +75,7 @@ export default function Universities({ lang }: { lang: Locale }) {
         </label>
         <label>
           {ui.region[lang]}
-          <select value={region} onChange={(e) => setRegion(e.target.value)}>
+          <select aria-label={ui.region[lang]} value={region} onChange={(e) => setRegion(e.target.value)}>
             <option value="">{ui.all[lang]}</option>
             {REGIONS.map((r) => (
               <option key={r} value={r}>{r}</option>
@@ -84,7 +84,7 @@ export default function Universities({ lang }: { lang: Locale }) {
         </label>
         <label>
           {ui.type[lang]}
-          <select value={type} onChange={(e) => setType(e.target.value)}>
+          <select aria-label={ui.type[lang]} value={type} onChange={(e) => setType(e.target.value)}>
             <option value="">{ui.all[lang]}</option>
             {TYPES.map((t) => (
               <option key={t} value={t}>{t}</option>

@@ -1185,3 +1185,21 @@ body { line-height: 1.55; }
   .info-card p, .life-card li, .faq-item p, .quiz-explain { font-size: .92rem; }
   .panel-summary small { display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
 }
+
+/* ---------- University cards: de-congest v4 ---------- */
+.uni-filters { align-items: end; gap: .5rem; }
+.uni-filters label { font-size: .72rem; gap: .15rem; }
+.uni-search, .uni-filters select { min-height: 44px; padding: .5rem .7rem; }
+.uni-grid { grid-template-columns: repeat(2, 1fr); gap: .7rem; }
+.uni-card { padding: .9rem 1rem; }
+.uni-fee { flex: none; margin: .2rem 0; }
+.uni-actions { flex-wrap: nowrap; margin-top: .35rem; }
+.uni-actions a, .uni-actions button { min-height: 40px; padding: .4rem .7rem; white-space: nowrap; }
+.uni-city, .uni-fields { display: inline; }
+.uni-fields::before { content: " · "; }
+@media (max-width: 900px) { .uni-grid { grid-template-columns: 1fr; } }
+@media (max-width: 700px) {
+  .uni-actions { flex-wrap: wrap; }
+  .uni-actions a, .uni-actions button { min-height: 44px; }
+  .uni-fields { display: none; }
+}
