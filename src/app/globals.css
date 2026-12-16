@@ -1331,3 +1331,12 @@ body { line-height: 1.55; }
   .info-card, .life-card, .link-card { flex: 0 0 84%; scroll-snap-align: start; }
 }
 .uni-actions .icon-btn { flex: none; border: 0; border-radius: 0; min-height: 52px; padding: .3rem; justify-content: flex-start; }
+
+/* ---------- Tighten section spacing v8 ---------- */
+.panel-section { padding-block: .45rem; }
+.section { padding-block: clamp(1rem, 3vw, 1.7rem); }
+.panel-summary { padding: .95rem 1.25rem; }
+.panel-summary h2 { font-size: clamp(1.3rem, 2.6vw, 1.65rem); margin: 0; }
+.panel-summary small { margin-top: .15rem; }
+.hero { padding-bottom: 1rem; }
+.site-footer { margin-top: 1.5rem; }
