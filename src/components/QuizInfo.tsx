@@ -1,5 +1,7 @@
 "use client";
 
+import { useRef, useState } from "react";
+
 import { officialLinks, ui, type Locale } from "@/lib/content";
 import { faqs, infoCards, lifeCards, quiz } from "@/lib/content-more";
 
@@ -40,51 +42,7 @@ export function Quiz({ lang, answers, best, onAnswer, onReset }: QuizProps) {
         </button>
       </div>
 
-      <div className="quiz-list">
-        {quiz.map((q, qi) => {
-          const chosen = answers[q.id];
-          const hasAnswered = typeof chosen === "number";
-          return (
-            <fieldset key={q.id} className="quiz-card">
-              <legend>
-                {qi + 1}. {q.question[lang]}
-              </legend>
-              <div className="quiz-options">
-                {q.options[lang].map((option, oi) => {
-                  const isChosen = chosen === oi;
-                  const isRight = q.answer === oi;
-                  const cls = hasAnswered
-                    ? isRight
-                      ? "quiz-option right"
-                      : isChosen
-                        ? "quiz-option wrong"
-                        : "quiz-option"
-                    : "quiz-option";
-                  return (
-                    <button
-                      key={option}
-                      type="button"
-                      className={cls}
-                      aria-pressed={isChosen}
-                      onClick={() => onAnswer(q.id, oi)}
-                    >
-                      {option}
-                      {hasAnswered && isRight ? " ✓" : ""}
-                      {hasAnswered && isChosen && !isRight ? " ✕" : ""}
-                    </button>
-                  );
-                })}
-              </div>
-              {hasAnswered ? (
-                <p className="quiz-explain" aria-live="polite">
-                  <strong>{chosen === q.answer ? ui.correct[lang] : ui.notQuite[lang]}</strong>{" "}
-                  {q.explanation[lang]}
-                </p>
-              ) : null}
-            </fieldset>
-          );
-        })}
-      </div>
+      <QuizSwiper lang={lang} answers={answers} onAnswer={onAnswer} />
         </div>
       </details>
     </section>
@@ -178,5 +136,60 @@ export function InfoFaqLinks({ lang }: { lang: Locale }) {
         </details>
       </section>
     </>
+  );
+}
+
+
+function QuizSwiper({ lang, answers, onAnswer }: { lang: Locale; answers: Record<string, number>; onAnswer: (id: string, index: number) => void }) {
+  const [index, setIndex] = useState(0);
+  const touchX = useRef<number | null>(null);
+  const q = quiz[index];
+  const chosen = answers[q.id];
+  const hasAnswered = typeof chosen === "number";
+  const go = (next: number) => setIndex(Math.min(quiz.length - 1, Math.max(0, next)));
+  return (
+    <div
+      className="quiz-swiper"
+      onTouchStart={(e) => { touchX.current = e.touches[0].clientX; }}
+      onTouchEnd={(e) => {
+        if (touchX.current === null) return;
+        const dx = e.changedTouches[0].clientX - touchX.current;
+        if (Math.abs(dx) > 48) go(index + (dx < 0 ? 1 : -1));
+        touchX.current = null;
+      }}
+    >
+      <div className="quiz-progress" aria-hidden="true">
+        <span style={{ width: `${((index + 1) / quiz.length) * 100}%` }} />
+      </div>
+      <fieldset key={q.id} className="quiz-card quiz-slide">
+        <legend>{index + 1} / {quiz.length} · {q.question[lang]}</legend>
+        <div className="quiz-options">
+          {q.options[lang].map((option, oi) => {
+            const isChosen = chosen === oi;
+            const isRight = q.answer === oi;
+            const cls = hasAnswered ? (isRight ? "quiz-option right" : isChosen ? "quiz-option wrong" : "quiz-option") : "quiz-option";
+            return (
+              <button key={option} type="button" className={cls} aria-pressed={isChosen} onClick={() => onAnswer(q.id, oi)}>
+                {option}{hasAnswered && isRight ? " ✓" : ""}{hasAnswered && isChosen && !isRight ? " ✕" : ""}
+              </button>
+            );
+          })}
+        </div>
+        {hasAnswered ? (
+          <p className="quiz-explain" aria-live="polite">
+            <strong>{chosen === q.answer ? ui.correct[lang] : ui.notQuite[lang]}</strong> {q.explanation[lang]}
+          </p>
+        ) : null}
+      </fieldset>
+      <div className="quiz-nav">
+        <button type="button" className="quiz-arrow" aria-label="Previous question" disabled={index === 0} onClick={() => go(index - 1)}>←</button>
+        <div className="quiz-dots" aria-hidden="true">
+          {quiz.map((item, i) => (
+            <span key={item.id} className={`${i === index ? "on" : ""}${typeof answers[item.id] === "number" ? " done" : ""}`} />
+          ))}
+        </div>
+        <button type="button" className="quiz-arrow" aria-label="Next question" disabled={index === quiz.length - 1} onClick={() => go(index + 1)}>→</button>
+      </div>
+    </div>
   );
 }

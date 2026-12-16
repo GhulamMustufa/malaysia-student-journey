@@ -20,6 +20,7 @@ export default function Universities({ lang }: { lang: Locale }) {
   const [type, setType] = useState("");
   const [budget, setBudget] = useState(0);
   const [compare, setCompare] = useState<string[]>([]);
+  const [showAll, setShowAll] = useState(false);
 
   const list = useMemo(
     () =>
@@ -100,7 +101,7 @@ export default function Universities({ lang }: { lang: Locale }) {
       {list.length === 0 ? <p className="note">{ui.noResults[lang]}</p> : null}
 
       <div className="uni-grid">
-        {list.map((u) => (
+        {(showAll ? list : list.slice(0, 6)).map((u) => (
           <article key={u.id} className="uni-card">
             <div className="uni-top">
               <span className="uni-short">{u.short}</span>
@@ -114,24 +115,32 @@ export default function Universities({ lang }: { lang: Locale }) {
               {ui.intakes[lang]}: {u.intakes} · IELTS {u.ielts}
             </p>
             <div className="uni-actions">
-              <a href={u.feesUrl ?? u.admissions} target="_blank" rel="noopener noreferrer">
-                {ui.officialFees[lang]} ↗
+              <a className="icon-btn" href={u.feesUrl ?? u.admissions} target="_blank" rel="noopener noreferrer" title={ui.officialFees[lang]} aria-label={`${ui.officialFees[lang]} — ${u.short}`}>
+                <span aria-hidden="true">◈</span><small>{ui.officialFees[lang]}</small>
               </a>
-              <a href={u.admissions} target="_blank" rel="noopener noreferrer">
-                {ui.admissions[lang]} ↗
+              <a className="icon-btn" href={u.admissions} target="_blank" rel="noopener noreferrer" title={ui.admissions[lang]} aria-label={`${ui.admissions[lang]} — ${u.short}`}>
+                <span aria-hidden="true">➜</span><small>{ui.admissions[lang]}</small>
               </a>
               <button
                 type="button"
+                className={`icon-btn${compare.includes(u.id) ? " active" : ""}`}
                 aria-pressed={compare.includes(u.id)}
-                className={compare.includes(u.id) ? "active" : undefined}
+                title={ui.compare[lang]}
+                aria-label={`${ui.compare[lang]} — ${u.short}`}
                 onClick={() => toggleCompare(u.id)}
               >
-                {compare.includes(u.id) ? "✓ " : ""}{ui.compare[lang]}
+                <span aria-hidden="true">{compare.includes(u.id) ? "✓" : "⇄"}</span><small>{ui.compare[lang]}</small>
               </button>
             </div>
           </article>
         ))}
       </div>
+
+      {list.length > 6 ? (
+        <button type="button" className="see-more" aria-expanded={showAll} onClick={() => setShowAll((v) => !v)}>
+          {showAll ? "Show less ↑" : `See all ${list.length} universities ↓`}
+        </button>
+      ) : null}
 
       {compared.length > 1 ? (
         <div className="uni-compare" aria-live="polite">
