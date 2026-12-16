@@ -1203,3 +1203,28 @@ body { line-height: 1.55; }
   .uni-actions a, .uni-actions button { min-height: 44px; }
   .uni-fields { display: none; }
 }
+
+/* ---------- Mobile overflow fixes v5 ---------- */
+.uni-grid, .uni-filters, .stage-grid, .card-grid, .link-grid, .life-grid, .checklist { min-width: 0; }
+.uni-card, .info-card, .link-card, .life-card, .check-item { min-width: 0; overflow-wrap: anywhere; }
+.uni-fee, .uni-meta, .uni-city { overflow-wrap: anywhere; }
+@media (max-width: 900px) { .uni-grid { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 700px) {
+  .app { padding-bottom: 96px; }
+  .section { scroll-margin-top: 132px; padding-inline: 1rem; }
+  .site-header { padding: .5rem .8rem; gap: .45rem; }
+  .brand strong { font-size: .92rem; }
+  .lang-toggle button { padding: .35rem .55rem; font-size: .82rem; min-height: 40px; }
+  .theme-toggle { width: 40px; height: 40px; }
+  .stage-short { display: block; -webkit-line-clamp: unset; overflow: visible; }
+  .uni-filters { grid-template-columns: minmax(0,1fr) minmax(0,1fr); top: 104px; }
+  .uni-filters label, .uni-search { min-width: 0; }
+  .uni-card { padding: .9rem; }
+  .uni-meta { white-space: normal; overflow: visible; text-overflow: clip; }
+  .uni-actions { flex-wrap: wrap; }
+  .uni-actions a, .uni-actions button { flex: 1 1 auto; justify-content: center; }
+  .bottom-nav a { font-size: .74rem; }
+  .hero { padding-inline: 1rem; }
+  .tools-row { gap: .5rem; }
+  .tools-row a { font-size: .84rem; padding-inline: .2rem; }
+}
