@@ -1387,3 +1387,18 @@ body, .app { background: var(--page-bg); color: var(--text); }
 .app[data-theme="dark"] .icon-btn.active span { color: #08120e; }
 .site-footer { background: var(--navy-3); }
 h1, h2, .brand strong, .drawer-head strong { letter-spacing: -.01em; }
+
+/* ---------- Design A cleanup v12 ---------- */
+:root { --line: #e3dfd2; --surface: #f4f2ea; }
+.app[data-theme="dark"] { --line: #2a362f; --surface: #1f2924; }
+.hero { background: var(--page-bg); }
+.stage-card.active { background: rgba(10,79,64,.08); }
+.app[data-theme="dark"] .stage-card.active { background: rgba(76,194,160,.12); }
+.wizard-option:hover, .quiz-option:hover { background: rgba(10,79,64,.06); }
+.app[data-theme="dark"] .wizard-option:hover, .app[data-theme="dark"] .quiz-option:hover { background: rgba(76,194,160,.10); }
+.mistake { background: rgba(179,90,30,.08); }
+.app[data-theme="dark"] .mistake { background: rgba(237,169,107,.10); }
+.section-alt { border-block-color: var(--border); }
+.skip-link { color: #ffffff; }
+.app[data-theme="dark"] .skip-link { color: #08120e; }
+.uni-compare, .wizard-option, .quiz-option { border-radius: 12px; }
