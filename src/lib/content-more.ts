@@ -668,6 +668,274 @@ export const infoCards: InfoCard[] = [
   },
 ];
 
+export interface LifeCard {
+  id: string;
+  title: Localized<string>;
+  summary: Localized<string>;
+  points: Localized<string[]>;
+}
+
+export const lifeCards: LifeCard[] = [
+  {
+    id: "pakistan-departure",
+    title: {
+      en: "Leaving Pakistan: FIA check",
+      ur: "پاکستان سے روانگی: FIA جانچ",
+      roman: "Pakistan se departure: FIA check",
+    },
+    summary: {
+      en: "Clearance happens at the airport — nobody can sell you a guarantee.",
+      ur: "کلیئرنس ایئرپورٹ پر ہوتی ہے — کوئی آپ کو ضمانت نہیں بیچ سکتا۔",
+      roman: "Clearance airport par hoti hai — koi aap ko guarantee nahi bech sakta.",
+    },
+    points: {
+      en: [
+        "Keep passport, SEV/eVAL, offer letter, accommodation details and funds proof in hand luggage.",
+        "FIA pre-departure facilitation desks give guidance only; final immigration clearance is at departure.",
+        "Never pay anyone promising advance FIA clearance. Verify contacts on fia.gov.pk; FIA lists helpline 1991.",
+        "Answer questions honestly about your university, course, address in Malaysia and who is funding you.",
+      ],
+      ur: [
+        "پاسپورٹ، SEV/eVAL، آفر لیٹر، رہائش کی تفصیل اور فنڈز کا ثبوت ہینڈ بیگیج میں رکھیں۔",
+        "FIA پری ڈیپارچر سہولت ڈیسک صرف رہنمائی دیتے ہیں؛ حتمی امیگریشن کلیئرنس روانگی پر ہوتی ہے۔",
+        "پیشگی FIA کلیئرنس کا وعدہ کرنے والے کو کبھی ادائیگی نہ کریں۔ رابطے fia.gov.pk پر تصدیق کریں؛ FIA ہیلپ لائن 1991 درج کرتی ہے۔",
+        "یونیورسٹی، کورس، ملائیشیا کے پتے اور فنڈ دینے والے کے بارے میں سچائی سے جواب دیں۔",
+      ],
+      roman: [
+        "Passport, SEV/eVAL, offer letter, accommodation details aur funds proof hand luggage mein rakhein.",
+        "FIA pre-departure facilitation desks sirf guidance dete hain; final immigration clearance departure par hoti hai.",
+        "Advance FIA clearance ka promise karne wale ko kabhi payment na karein. Contacts fia.gov.pk par verify karein; FIA helpline 1991 list karti hai.",
+        "University, course, Malaysia ke address aur funding karne wale ke baare mein honestly jawab dein.",
+      ],
+    },
+  },
+  {
+    id: "cv-experience",
+    title: {
+      en: "CV and experience letters",
+      ur: "CV اور تجربہ خطوط",
+      roman: "CV aur experience letters",
+    },
+    summary: {
+      en: "Only if your institution asks — not a standard visa document.",
+      ur: "صرف اگر ادارہ مانگے — یہ معمول کا ویزا دستاویز نہیں۔",
+      roman: "Sirf agar institution maange — yeh standard visa document nahi.",
+    },
+    points: {
+      en: [
+        "Keep an updated CV ready for postgraduate or professional programmes.",
+        "Experience letters should be on employer letterhead with dates, role and a contact who can verify them.",
+        "Never create or alter a letter. A fake document can end your application and future chances.",
+      ],
+      ur: [
+        "پوسٹ گریجویٹ یا پیشہ ورانہ پروگراموں کے لیے تازہ CV تیار رکھیں۔",
+        "تجربہ خط آجر کے لیٹر ہیڈ پر تاریخوں، عہدے اور تصدیق کرنے والے رابطے کے ساتھ ہو۔",
+        "خط کبھی خود نہ بنائیں اور نہ بدلیں۔ جعلی دستاویز درخواست اور مستقبل کے مواقع ختم کر سکتی ہے۔",
+      ],
+      roman: [
+        "Postgraduate ya professional programmes ke liye updated CV ready rakhein.",
+        "Experience letter employer letterhead par dates, role aur verify karne wale contact ke saath ho.",
+        "Letter kabhi khud na banayein aur na change karein. Fake document application aur future chances khatam kar sakta hai.",
+      ],
+    },
+  },
+  {
+    id: "housing",
+    title: {
+      en: "Finding a room safely",
+      ur: "محفوظ طریقے سے کمرہ تلاش کریں",
+      roman: "Safe tareeqay se room dhoondein",
+    },
+    summary: {
+      en: "Start with iBilik, PropertyGuru and Mudah.my — verify before deposit.",
+      ur: "iBilik، PropertyGuru اور Mudah.my سے شروع کریں — ڈپازٹ سے پہلے تصدیق کریں۔",
+      roman: "iBilik, PropertyGuru aur Mudah.my se shuru karein — deposit se pehle verify karein.",
+    },
+    points: {
+      en: [
+        "Prefer university or verified student housing for your first weeks if you cannot inspect in person.",
+        "Visit or take a live video tour; verify the owner/agent, exact address and who else lives there.",
+        "Get rent, deposit, utilities, internet, notice period and refund rules in a written agreement and receipt.",
+        "Check travel time to campus at class hours, not only distance on a map. Never rush a deposit because of pressure.",
+      ],
+      ur: [
+        "اگر خود معائنہ نہ کر سکیں تو پہلے ہفتوں کے لیے یونیورسٹی یا تصدیق شدہ طلبہ رہائش کو ترجیح دیں۔",
+        "خود جائیں یا لائیو ویڈیو ٹور لیں؛ مالک/ایجنٹ، درست پتہ اور ساتھ رہنے والوں کی تصدیق کریں۔",
+        "کرایہ، ڈپازٹ، یوٹیلیٹیز، انٹرنیٹ، نوٹس مدت اور واپسی اصول تحریری معاہدے اور رسید میں لیں۔",
+        "صرف نقشے کا فاصلہ نہیں، کلاس اوقات میں کیمپس کا سفر وقت دیکھیں۔ دباؤ میں ڈپازٹ جلدی نہ دیں۔",
+      ],
+      roman: [
+        "Agar khud inspect na kar sakein to pehle weeks ke liye university ya verified student housing ko preference dein.",
+        "Visit karein ya live video tour lein; owner/agent, exact address aur saath rehne walon ko verify karein.",
+        "Rent, deposit, utilities, internet, notice period aur refund rules written agreement aur receipt mein lein.",
+        "Sirf map distance nahi, class hours mein campus travel time check karein. Pressure mein deposit jaldi na dein.",
+      ],
+    },
+  },
+  {
+    id: "apps",
+    title: {
+      en: "Essential apps",
+      ur: "ضروری ایپس",
+      roman: "Essential apps",
+    },
+    summary: {
+      en: "A small starter set is enough for the first month.",
+      ur: "پہلے مہینے کے لیے مختصر بنیادی سیٹ کافی ہے۔",
+      roman: "Pehle month ke liye chhota starter set kaafi hai.",
+    },
+    points: {
+      en: [
+        "Grab for rides and food; Touch ’n Go eWallet for many local payments and transport top-ups.",
+        "Rapid KL, Moovit or Google Maps for train/bus routes; Shopee or Lazada for basics after you settle.",
+        "Install only from official app stores and check the developer name.",
+        "Never share OTPs, bank passwords or screen access with anyone claiming to help.",
+      ],
+      ur: [
+        "سواری اور کھانے کے لیے Grab؛ بہت سی مقامی ادائیگیوں اور ٹرانسپورٹ ٹاپ اپ کے لیے Touch ’n Go eWallet۔",
+        "ٹرین/بس راستوں کے لیے Rapid KL، Moovit یا Google Maps؛ آباد ہونے کے بعد بنیادی چیزوں کے لیے Shopee یا Lazada۔",
+        "صرف سرکاری ایپ اسٹورز سے انسٹال کریں اور ڈویلپر کا نام دیکھیں۔",
+        "مدد کا دعویٰ کرنے والے کسی شخص کے ساتھ OTP، بینک پاس ورڈ یا اسکرین رسائی کبھی شیئر نہ کریں۔",
+      ],
+      roman: [
+        "Rides aur food ke liye Grab; bohat si local payments aur transport top-ups ke liye Touch ’n Go eWallet.",
+        "Train/bus routes ke liye Rapid KL, Moovit ya Google Maps; settle hone ke baad basics ke liye Shopee ya Lazada.",
+        "Sirf official app stores se install karein aur developer name check karein.",
+        "Help ka claim karne wale kisi shakhs ke saath OTP, bank password ya screen access kabhi share na karein.",
+      ],
+    },
+  },
+  {
+    id: "packing",
+    title: {
+      en: "Packing, weather and plugs",
+      ur: "پیکنگ، موسم اور پلگ",
+      roman: "Packing, weather aur plugs",
+    },
+    summary: {
+      en: "Malaysia is hot, humid and rainy — pack light and waterproof.",
+      ur: "ملائیشیا گرم، مرطوب اور بارش والا ہے — ہلکا اور واٹر پروف پیک کریں۔",
+      roman: "Malaysia hot, humid aur rainy hai — light aur waterproof pack karein.",
+    },
+    points: {
+      en: [
+        "Light breathable clothes, one formal outfit, comfortable walking shoes and a small umbrella.",
+        "Bring essential medicines with prescriptions, spare glasses/contacts and digital + paper document copies.",
+        "Malaysia uses Type G plugs at 230–240V; bring one good adapter or buy locally.",
+        "Check airline baggage and customs rules before packing food, medicines or electronics.",
+      ],
+      ur: [
+        "ہلکے سانس لینے والے کپڑے، ایک رسمی لباس، آرام دہ چلنے والے جوتے اور چھوٹی چھتری۔",
+        "ضروری ادویات نسخے کے ساتھ، اضافی چشمہ/لینس اور دستاویزات کی ڈیجیٹل و کاغذی کاپیاں لائیں۔",
+        "ملائیشیا میں Type G پلگ 230–240V ہیں؛ ایک اچھا اڈاپٹر لائیں یا مقامی خریدیں۔",
+        "کھانا، ادویات یا الیکٹرانکس پیک کرنے سے پہلے ایئرلائن بیگیج اور کسٹمز اصول دیکھیں۔",
+      ],
+      roman: [
+        "Light breathable clothes, ek formal outfit, comfortable walking shoes aur chhoti umbrella.",
+        "Essential medicines prescription ke saath, spare glasses/contacts aur documents ki digital + paper copies layein.",
+        "Malaysia mein Type G plugs 230–240V hain; ek achha adapter layein ya locally khareedein.",
+        "Food, medicines ya electronics pack karne se pehle airline baggage aur customs rules check karein.",
+      ],
+    },
+  },
+  {
+    id: "bank",
+    title: {
+      en: "Bank account: Maybank example",
+      ur: "بینک اکاؤنٹ: Maybank مثال",
+      roman: "Bank account: Maybank example",
+    },
+    summary: {
+      en: "Many students try Maybank first, but every branch decides its checklist.",
+      ur: "بہت سے طلبہ پہلے Maybank آزماتے ہیں، مگر ہر برانچ اپنی چیک لسٹ طے کرتی ہے۔",
+      roman: "Bohat se students pehle Maybank try karte hain, magar har branch apni checklist decide karti hai.",
+    },
+    points: {
+      en: [
+        "Ask the branch before visiting: passport, Student Pass/i-Kad, proof of address and institution letter are commonly requested.",
+        "Confirm minimum deposit, monthly fees, debit-card limits and international transfer charges.",
+        "Use only the bank’s official app/website. Bank staff will not ask for your OTP or full password.",
+      ],
+      ur: [
+        "جانے سے پہلے برانچ سے پوچھیں: پاسپورٹ، Student Pass/i-Kad، پتے کا ثبوت اور ادارے کا خط عام طور پر مانگا جاتا ہے۔",
+        "کم از کم ڈپازٹ، ماہانہ فیس، ڈیبٹ کارڈ حد اور بین الاقوامی ٹرانسفر چارج تصدیق کریں۔",
+        "صرف بینک کی سرکاری ایپ/ویب سائٹ استعمال کریں۔ بینک عملہ OTP یا مکمل پاس ورڈ نہیں مانگے گا۔",
+      ],
+      roman: [
+        "Jaane se pehle branch se poochein: passport, Student Pass/i-Kad, proof of address aur institution letter aam tor par maanga jata hai.",
+        "Minimum deposit, monthly fees, debit-card limits aur international transfer charges confirm karein.",
+        "Sirf bank ki official app/website use karein. Bank staff OTP ya full password nahi maange ga.",
+      ],
+    },
+  },
+  {
+    id: "costs",
+    title: {
+      en: "Costs and personal bond",
+      ur: "اخراجات اور پرسنل بانڈ",
+      roman: "Costs aur personal bond",
+    },
+    summary: {
+      en: "Get a dated written breakdown — amounts change by case.",
+      ur: "تاریخ کے ساتھ تحریری تفصیل لیں — رقم کیس کے مطابق بدلتی ہے۔",
+      roman: "Dated written breakdown lein — amounts case ke mutabiq badalte hain.",
+    },
+    points: {
+      en: [
+        "Budget separately for tuition, EMGS/pass fees, insurance, medical screening, housing deposit and first-month living costs.",
+        "Ask your institution to confirm the current personal-bond amount and whether it is refundable, in writing.",
+        "Pay only against official invoices to the institution/EMGS, and keep every receipt.",
+        "Keep an emergency buffer; do not plan your budget around part-time work approval.",
+      ],
+      ur: [
+        "ٹیوشن، EMGS/پاس فیس، انشورنس، طبی جانچ، رہائش ڈپازٹ اور پہلے مہینے کے اخراجات الگ الگ بجٹ کریں۔",
+        "ادارے سے موجودہ پرسنل بانڈ رقم اور واپسی کی شرط تحریری طور پر تصدیق کریں۔",
+        "صرف ادارے/EMGS کی سرکاری انوائس پر ادائیگی کریں اور ہر رسید رکھیں۔",
+        "ایمرجنسی بفر رکھیں؛ بجٹ جز وقتی کام کی منظوری پر نہ بنائیں۔",
+      ],
+      roman: [
+        "Tuition, EMGS/pass fees, insurance, medical screening, housing deposit aur first-month living costs alag alag budget karein.",
+        "Institution se current personal-bond amount aur refund condition written mein confirm karein.",
+        "Sirf institution/EMGS ki official invoices par payment karein aur har receipt rakhein.",
+        "Emergency buffer rakhein; budget part-time work approval par na banayein.",
+      ],
+    },
+  },
+  {
+    id: "europe",
+    title: {
+      en: "Malaysia to Europe for further study",
+      ur: "مزید تعلیم کے لیے ملائیشیا سے یورپ",
+      roman: "Further study ke liye Malaysia se Europe",
+    },
+    summary: {
+      en: "Possible sometimes — embassy jurisdiction decides, not approval stories.",
+      ur: "کبھی ممکن ہے — سفارت خانے کا دائرہ اختیار فیصلہ کرتا ہے، منظوری کہانیاں نہیں۔",
+      roman: "Kabhi mumkin hai — embassy jurisdiction decide karti hai, approval stories nahi.",
+    },
+    points: {
+      en: [
+        "Check whether the destination embassy in Malaysia accepts student-visa applications from your nationality and residence status.",
+        "Your Malaysian pass validity, enrolment/completion proof, funds and destination university offer all matter.",
+        "Ignore country approval-ratio claims. Use the destination embassy and university rules for your exact case.",
+        "Start early; some applicants must apply from Pakistan or another country of legal residence.",
+      ],
+      ur: [
+        "دیکھیں آیا ملائیشیا میں منزل ملک کا سفارت خانہ آپ کی قومیت اور رہائشی حیثیت سے طلبہ ویزا درخواستیں قبول کرتا ہے۔",
+        "ملائیشیا پاس کی میعاد، داخلہ/تکمیل ثبوت، فنڈز اور منزل یونیورسٹی آفر سب اہم ہیں۔",
+        "ملکوں کی منظوری شرح کے دعوے نظر انداز کریں۔ اپنے درست کیس کے لیے منزل سفارت خانے اور یونیورسٹی اصول استعمال کریں۔",
+        "جلدی شروع کریں؛ بعض درخواست گزاروں کو پاکستان یا قانونی رہائش کے دوسرے ملک سے درخواست دینی پڑتی ہے۔",
+      ],
+      roman: [
+        "Check karein kya Malaysia mein destination embassy aap ki nationality aur residence status se student-visa applications accept karti hai.",
+        "Malaysian pass validity, enrolment/completion proof, funds aur destination university offer sab matter karte hain.",
+        "Country approval-ratio claims ignore karein. Apne exact case ke liye destination embassy aur university rules use karein.",
+        "Early start karein; kuch applicants ko Pakistan ya legal residence ke doosre country se apply karna padta hai.",
+      ],
+    },
+  },
+];
+
 export interface FaqItem {
   id: string;
   q: Localized<string>;

@@ -167,6 +167,7 @@ export default function JourneyApp() {
           <a href="#checklist">{ui.navChecklist[lang]}</a>
           <a href="#timeline">{ui.navTimeline[lang]}</a>
           <a href="#quiz">{ui.navQuiz[lang]}</a>
+          <a href="#life">{ui.navLife[lang]}</a>
           <a href="#faq">{ui.navFaq[lang]}</a>
         </nav>
         <div className="lang-toggle" role="group" aria-label={ui.language[lang]}>

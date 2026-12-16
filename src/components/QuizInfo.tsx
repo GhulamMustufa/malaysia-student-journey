@@ -1,7 +1,7 @@
 "use client";
 
 import { officialLinks, ui, type Locale } from "@/lib/content";
-import { faqs, infoCards, quiz } from "@/lib/content-more";
+import { faqs, infoCards, lifeCards, quiz } from "@/lib/content-more";
 
 interface QuizProps {
   lang: Locale;
@@ -110,7 +110,29 @@ export function InfoFaqLinks({ lang }: { lang: Locale }) {
         </div>
       </section>
 
-      <section id="faq" className="section" aria-labelledby="faq-title">
+      <section id="life" className="section" aria-labelledby="life-title">
+        <div className="section-head">
+          <h2 id="life-title">{ui.lifeTitle[lang]}</h2>
+          <p>{ui.lifeSub[lang]}</p>
+        </div>
+        <div className="life-grid">
+          {lifeCards.map((card) => (
+            <details key={card.id} className="life-card">
+              <summary>
+                <span>{card.title[lang]}</span>
+                <small>{card.summary[lang]}</small>
+              </summary>
+              <ul>
+                {card.points[lang].map((point) => (
+                  <li key={point}>{point}</li>
+                ))}
+              </ul>
+            </details>
+          ))}
+        </div>
+      </section>
+
+      <section id="faq" className="section section-alt" aria-labelledby="faq-title">
         <div className="section-head">
           <h2 id="faq-title">{ui.faqTitle[lang]}</h2>
         </div>
@@ -124,7 +146,7 @@ export function InfoFaqLinks({ lang }: { lang: Locale }) {
         </div>
       </section>
 
-      <section className="section section-alt" aria-labelledby="links-title">
+      <section className="section" aria-labelledby="links-title">
         <div className="section-head">
           <h2 id="links-title">{ui.linksTitle[lang]}</h2>
           <p>{ui.linksSub[lang]}</p>

@@ -21,6 +21,7 @@ export const ui = {
   navChecklist: { en: "Checklist", ur: "چیک لسٹ", roman: "Checklist" },
   navTimeline: { en: "Timeline", ur: "ٹائم لائن", roman: "Timeline" },
   navQuiz: { en: "Quiz", ur: "کوئز", roman: "Quiz" },
+  navLife: { en: "Life", ur: "زندگی", roman: "Life" },
   navFaq: { en: "FAQ", ur: "سوالات", roman: "Sawal" },
   language: { en: "Language", ur: "زبان", roman: "Language" },
   heroEyebrow: {
@@ -104,6 +105,16 @@ export const ui = {
     en: "The rules students most often get wrong.",
     ur: "وہ اصول جن میں طلبہ اکثر غلطی کرتے ہیں۔",
     roman: "Woh rules jin mein students aksar ghalti karte hain.",
+  },
+  lifeTitle: {
+    en: "Pakistan departure + Life in Malaysia",
+    ur: "پاکستان سے روانگی + ملائیشیا میں زندگی",
+    roman: "Pakistan departure + Malaysia mein life",
+  },
+  lifeSub: {
+    en: "The practical details from the original guide — open only what you need.",
+    ur: "اصل گائیڈ کی عملی تفصیلات — صرف ضرورت والا حصہ کھولیں۔",
+    roman: "Original guide ki practical details — sirf jo chahiye woh kholein.",
   },
   faqTitle: { en: "Common questions", ur: "عام سوالات", roman: "Aam sawal" },
   linksTitle: { en: "Official links only", ur: "صرف سرکاری لنکس", roman: "Sirf official links" },

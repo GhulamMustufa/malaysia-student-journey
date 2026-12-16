@@ -12,6 +12,7 @@ Live domain (planned): <https://malaysia-student.ghulam-mustafa.com>
 - **Intake timeline calculator** — plan backwards from the intake date
 - **8-question quiz** — with explanations, saved answers and best score
 - **Good-to-know cards + FAQ** — part-time work warning, MIS scholarship, scam safety, arrival, renewal, bank/housing
+- **Pakistan departure + Life in Malaysia** — FIA airport-clearance warning, CV/experience letters, housing platforms, essential apps, packing/weather, Maybank example, costs/personal bond and Europe further-study jurisdiction note
 - **Official links vault** — EMGS, eVISA, MDAC, Immigration Malaysia, MIS (`.gov.my` only)
 - WhatsApp share button and a “report a mistake” mailto link
 

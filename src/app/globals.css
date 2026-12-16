@@ -798,6 +798,51 @@ button {
   text-underline-offset: 3px;
 }
 
+.life-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.9rem;
+  align-items: start;
+}
+
+.life-card {
+  background: var(--card);
+  border: 1px solid rgba(201, 168, 106, 0.16);
+  border-radius: var(--radius);
+  padding: 0.35rem 1.2rem;
+}
+
+.life-card summary {
+  cursor: pointer;
+  padding: 0.9rem 0;
+  color: var(--ivory);
+}
+
+.life-card summary span {
+  display: block;
+  font-weight: 800;
+  line-height: 1.35;
+}
+
+.life-card summary small {
+  display: block;
+  margin-top: 0.3rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.life-card ul {
+  margin: 0 0 1.1rem;
+  padding-inline-start: 1.2rem;
+  color: var(--muted);
+}
+
+.life-card li {
+  margin: 0.55rem 0;
+  line-height: 1.65;
+}
+
 .faq-list {
   display: grid;
   gap: 0.7rem;
@@ -925,6 +970,7 @@ button {
   }
 
   .card-grid,
+  .life-grid,
   .link-grid {
     grid-template-columns: 1fr;
   }
