@@ -10,6 +10,7 @@ import {
 } from "react";
 import Journey from "./Journey";
 import Wizard from "./Wizard";
+import Universities from "./Universities";
 import { Checklist, Timeline } from "./ChecklistTimeline";
 import { InfoFaqLinks, Quiz } from "./QuizInfo";
 import { LOCALES, SITE_URL, stages, ui, type Locale } from "@/lib/content";
@@ -179,6 +180,7 @@ export default function JourneyApp() {
         </a>
         <nav className="site-nav" aria-label="Sections">
           <a href="#journey">{ui.navJourney[lang]}</a>
+          <a href="#universities">{ui.navUniversities[lang]}</a>
           <a href="#checklist">{ui.navChecklist[lang]}</a>
           <a href="#timeline">{ui.navTimeline[lang]}</a>
           <a href="#quiz">{ui.navQuiz[lang]}</a>
@@ -262,6 +264,7 @@ export default function JourneyApp() {
           completed={state.completed}
           onToggleComplete={(id) => toggleIn("completed", id)}
         />
+        <Universities lang={lang} />
         <Wizard lang={lang} onGoToStage={goToStage} />
         <Checklist
           lang={lang}
@@ -296,7 +299,7 @@ export default function JourneyApp() {
       </footer>
       <nav className="bottom-nav" aria-label={ui.tools[lang]}>
         <a href="#journey">{ui.navJourney[lang]}</a>
-        <a href="#checklist">{ui.navChecklist[lang]}</a>
+        <a href="#universities">{ui.navUniversities[lang]}</a>
         <a href="#wizard">{ui.whereAmI[lang]}</a>
         <a href="#quiz">{ui.navQuiz[lang]}</a>
       </nav>

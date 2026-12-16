@@ -1110,3 +1110,27 @@ button {
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-delay: 0ms !important; }
 }
+
+/* ---------- Universities explorer ---------- */
+.uni-filters { display: grid; grid-template-columns: 2fr repeat(4, 1fr); gap: .6rem; margin-bottom: .7rem; }
+.uni-filters label { display: flex; flex-direction: column; gap: .25rem; font-size: .78rem; font-weight: 800; color: var(--muted); }
+.uni-search, .uni-filters select { min-height: 48px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); color: var(--ivory); padding: .6rem .75rem; font: inherit; font-size: 16px; width: 100%; }
+.uni-search { align-self: end; }
+.uni-count { color: var(--muted); font-size: .88rem; font-weight: 700; margin: .4rem 0 1rem; }
+.uni-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: .85rem; }
+.uni-card { border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); padding: 1.05rem; display: flex; flex-direction: column; gap: .35rem; }
+.uni-top { display: flex; justify-content: space-between; align-items: center; gap: .5rem; }
+.uni-short { font-weight: 900; color: var(--gold-text); letter-spacing: .02em; }
+.uni-type { font-size: .72rem; font-weight: 800; border: 1px solid var(--border); border-radius: 999px; padding: .2rem .55rem; color: var(--muted); }
+.uni-card h3 { font-size: 1.08rem; line-height: 1.3; }
+.uni-city, .uni-fields, .uni-meta { margin: 0; color: var(--muted); font-size: .88rem; }
+.uni-fee { margin: .35rem 0; font-weight: 750; color: var(--text); font-size: .93rem; line-height: 1.5; flex: 1; }
+.uni-actions { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: .5rem; }
+.uni-actions a, .uni-actions button { min-height: 44px; display: inline-flex; align-items: center; border: 1px solid var(--border); border-radius: 999px; padding: .45rem .8rem; font-size: .84rem; font-weight: 800; text-decoration: none; color: var(--gold-text); background: transparent; }
+.uni-actions button.active { background: var(--gold); color: var(--navy); }
+.uni-compare { margin-top: 1.4rem; border: 1px solid var(--border); border-radius: var(--radius); padding: 1.1rem; background: var(--card); }
+.uni-compare-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: .9rem; margin-top: .8rem; }
+.uni-compare-grid div { display: flex; flex-direction: column; gap: .35rem; font-size: .9rem; color: var(--muted); }
+.uni-compare-grid strong { color: var(--ivory); font-size: 1.05rem; }
+@media (max-width: 900px) { .uni-grid { grid-template-columns: repeat(2, 1fr); } .uni-filters { grid-template-columns: 1fr 1fr; } .uni-search { grid-column: 1 / -1; } }
+@media (max-width: 620px) { .uni-grid, .uni-compare-grid { grid-template-columns: 1fr; } }

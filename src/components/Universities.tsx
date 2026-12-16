@@ -1,0 +1,157 @@
+"use client";
+
+import { useMemo, useState } from "react";
+import { ui, type Locale } from "@/lib/content";
+import { universities } from "@/lib/universities";
+
+const FIELDS = ["Computing", "Business", "Engineering", "Health", "Hospitality", "Accounting"];
+const REGIONS = ["KL / Selangor", "Penang", "Johor", "Other"];
+const TYPES = ["Public", "Private", "Branch"];
+const BUDGETS = [
+  { label: "≤ RM20k", max: 20000 },
+  { label: "≤ RM35k", max: 35000 },
+  { label: "≤ RM50k", max: 50000 },
+];
+
+export default function Universities({ lang }: { lang: Locale }) {
+  const [query, setQuery] = useState("");
+  const [field, setField] = useState("");
+  const [region, setRegion] = useState("");
+  const [type, setType] = useState("");
+  const [budget, setBudget] = useState(0);
+  const [compare, setCompare] = useState<string[]>([]);
+
+  const list = useMemo(
+    () =>
+      universities.filter(
+        (u) =>
+          (!query || `${u.name} ${u.short} ${u.city}`.toLowerCase().includes(query.toLowerCase())) &&
+          (!field || u.fields.includes(field)) &&
+          (!region || u.region === region) &&
+          (!type || u.type === type) &&
+          (!budget || (u.annual !== null && u.annual <= budget)),
+      ),
+    [query, field, region, type, budget],
+  );
+  const compared = universities.filter((u) => compare.includes(u.id));
+
+  function toggleCompare(id: string) {
+    setCompare((c) => (c.includes(id) ? c.filter((x) => x !== id) : c.length < 3 ? [...c, id] : c));
+  }
+
+  return (
+    <section id="universities" className="section" aria-labelledby="uni-title">
+      <div className="section-head">
+        <h2 id="uni-title">{ui.uniTitle[lang]}</h2>
+        <p>{ui.uniSub[lang]}</p>
+      </div>
+
+      <div className="uni-filters">
+        <input
+          className="uni-search"
+          type="search"
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
+          placeholder={ui.uniSearch[lang]}
+          aria-label={ui.uniSearch[lang]}
+        />
+        <label>
+          {ui.budget[lang]}
+          <select value={budget} onChange={(e) => setBudget(Number(e.target.value))}>
+            <option value={0}>{ui.all[lang]}</option>
+            {BUDGETS.map((b) => (
+              <option key={b.max} value={b.max}>{b.label}</option>
+            ))}
+          </select>
+        </label>
+        <label>
+          {ui.field[lang]}
+          <select value={field} onChange={(e) => setField(e.target.value)}>
+            <option value="">{ui.all[lang]}</option>
+            {FIELDS.map((f) => (
+              <option key={f} value={f}>{f}</option>
+            ))}
+          </select>
+        </label>
+        <label>
+          {ui.region[lang]}
+          <select value={region} onChange={(e) => setRegion(e.target.value)}>
+            <option value="">{ui.all[lang]}</option>
+            {REGIONS.map((r) => (
+              <option key={r} value={r}>{r}</option>
+            ))}
+          </select>
+        </label>
+        <label>
+          {ui.type[lang]}
+          <select value={type} onChange={(e) => setType(e.target.value)}>
+            <option value="">{ui.all[lang]}</option>
+            {TYPES.map((t) => (
+              <option key={t} value={t}>{t}</option>
+            ))}
+          </select>
+        </label>
+      </div>
+
+      <p className="uni-count" aria-live="polite">
+        {list.length} / {universities.length} · {ui.verified[lang]}
+      </p>
+
+      {list.length === 0 ? <p className="note">{ui.noResults[lang]}</p> : null}
+
+      <div className="uni-grid">
+        {list.map((u) => (
+          <article key={u.id} className="uni-card">
+            <div className="uni-top">
+              <span className="uni-short">{u.short}</span>
+              <span className="uni-type">{u.type}</span>
+            </div>
+            <h3>{u.name}</h3>
+            <p className="uni-city">{u.city}</p>
+            <p className="uni-fields">{u.fields.join(" · ")}</p>
+            <p className="uni-fee">{u.fee ?? ui.checkFees[lang]}</p>
+            <p className="uni-meta">
+              {ui.intakes[lang]}: {u.intakes} · IELTS {u.ielts}
+            </p>
+            <div className="uni-actions">
+              <a href={u.feesUrl ?? u.admissions} target="_blank" rel="noopener noreferrer">
+                {ui.officialFees[lang]} ↗
+              </a>
+              <a href={u.admissions} target="_blank" rel="noopener noreferrer">
+                {ui.admissions[lang]} ↗
+              </a>
+              <button
+                type="button"
+                aria-pressed={compare.includes(u.id)}
+                className={compare.includes(u.id) ? "active" : undefined}
+                onClick={() => toggleCompare(u.id)}
+              >
+                {compare.includes(u.id) ? "✓ " : ""}{ui.compare[lang]}
+              </button>
+            </div>
+          </article>
+        ))}
+      </div>
+
+      {compared.length > 1 ? (
+        <div className="uni-compare" aria-live="polite">
+          <h3>{ui.compare[lang]} ({compared.length}/3)</h3>
+          <div className="uni-compare-grid">
+            {compared.map((u) => (
+              <div key={u.id}>
+                <strong>{u.short}</strong>
+                <span>{u.city} · {u.type}</span>
+                <span>{u.fee ?? ui.checkFees[lang]}</span>
+                <span>{ui.intakes[lang]}: {u.intakes}</span>
+                <span>IELTS {u.ielts}</span>
+                <a href={u.feesUrl ?? u.admissions} target="_blank" rel="noopener noreferrer">
+                  {ui.officialFees[lang]} ↗
+                </a>
+              </div>
+            ))}
+          </div>
+        </div>
+      ) : null}
+    </section>
+  );
+}
