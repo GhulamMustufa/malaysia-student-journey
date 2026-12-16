@@ -14,11 +14,16 @@ interface ChecklistProps {
 export function Checklist({ lang, checked, onToggle, onReset }: ChecklistProps) {
   const pct = Math.round((checked.length / checklist.length) * 100);
   return (
-    <section id="checklist" className="section" aria-labelledby="checklist-title">
-      <div className="section-head">
-        <h2 id="checklist-title">{ui.checklistTitle[lang]}</h2>
-        <p>{ui.checklistSub[lang]}</p>
-      </div>
+    <section id="checklist" className="section panel-section" aria-labelledby="checklist-title">
+      <details className="panel">
+        <summary className="panel-summary">
+          <span>
+            <h2 id="checklist-title">{ui.checklistTitle[lang]}</h2>
+            <small>{checked.length}/{checklist.length} {ui.documentsReady[lang]}</small>
+          </span>
+          <span className="panel-plus" aria-hidden="true">+</span>
+        </summary>
+        <div className="panel-body">
 
       <div className="progress-row">
         <span>
@@ -63,6 +68,8 @@ export function Checklist({ lang, checked, onToggle, onReset }: ChecklistProps) 
           );
         })}
       </ul>
+        </div>
+      </details>
     </section>
   );
 }
@@ -92,12 +99,16 @@ export function Timeline({ lang }: { lang: Locale }) {
   }, [intake, lang]);
 
   return (
-    <section id="timeline" className="section section-alt" aria-labelledby="timeline-title">
-      <div className="section-head">
-        <h2 id="timeline-title">{ui.timelineTitle[lang]}</h2>
-        <p>{ui.timelineSub[lang]}</p>
-      </div>
-
+    <section id="timeline" className="section panel-section" aria-labelledby="timeline-title">
+      <details className="panel">
+        <summary className="panel-summary">
+          <span>
+            <h2 id="timeline-title">{ui.timelineTitle[lang]}</h2>
+            <small>{ui.timelineSub[lang]}</small>
+          </span>
+          <span className="panel-plus" aria-hidden="true">+</span>
+        </summary>
+        <div className="panel-body">
       <div className="timeline-card">
         <label className="date-label" htmlFor="intake-date">
           {ui.intakeDate[lang]}
@@ -122,6 +133,8 @@ export function Timeline({ lang }: { lang: Locale }) {
         </ol>
         <p className="note">{ui.timelineNote[lang]}</p>
       </div>
+        </div>
+      </details>
     </section>
   );
 }

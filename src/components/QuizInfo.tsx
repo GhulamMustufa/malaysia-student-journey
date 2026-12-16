@@ -19,11 +19,16 @@ export function Quiz({ lang, answers, best, onAnswer, onReset }: QuizProps) {
   const answered = Object.keys(answers).length;
 
   return (
-    <section id="quiz" className="section" aria-labelledby="quiz-title">
-      <div className="section-head">
-        <h2 id="quiz-title">{ui.quizTitle[lang]}</h2>
-        <p>{ui.quizSub[lang]}</p>
-      </div>
+    <section id="quiz" className="section panel-section" aria-labelledby="quiz-title">
+      <details className="panel">
+        <summary className="panel-summary">
+          <span>
+            <h2 id="quiz-title">{ui.quizTitle[lang]}</h2>
+            <small>{ui.score[lang]}: {score}/{quiz.length} · {ui.best[lang]}: {best}/{quiz.length}</small>
+          </span>
+          <span className="panel-plus" aria-hidden="true">+</span>
+        </summary>
+        <div className="panel-body">
 
       <div className="progress-row">
         <span>
@@ -80,6 +85,8 @@ export function Quiz({ lang, answers, best, onAnswer, onReset }: QuizProps) {
           );
         })}
       </div>
+        </div>
+      </details>
     </section>
   );
 }
@@ -87,11 +94,10 @@ export function Quiz({ lang, answers, best, onAnswer, onReset }: QuizProps) {
 export function InfoFaqLinks({ lang }: { lang: Locale }) {
   return (
     <>
-      <section className="section section-alt" aria-labelledby="good-title">
-        <div className="section-head">
-          <h2 id="good-title">{ui.goodTitle[lang]}</h2>
-          <p>{ui.goodSub[lang]}</p>
-        </div>
+      <section className="section panel-section" aria-labelledby="good-title">
+        <details className="panel">
+          <summary className="panel-summary"><span><h2 id="good-title">{ui.goodTitle[lang]}</h2><small>{ui.goodSub[lang]}</small></span><span className="panel-plus" aria-hidden="true">+</span></summary>
+          <div className="panel-body">
         <div className="card-grid">
           {infoCards.map((card) => {
             const link = officialLinks.find((l) => l.id === card.linkId);
@@ -108,13 +114,14 @@ export function InfoFaqLinks({ lang }: { lang: Locale }) {
             );
           })}
         </div>
+          </div>
+        </details>
       </section>
 
-      <section id="life" className="section" aria-labelledby="life-title">
-        <div className="section-head">
-          <h2 id="life-title">{ui.lifeTitle[lang]}</h2>
-          <p>{ui.lifeSub[lang]}</p>
-        </div>
+      <section id="life" className="section panel-section" aria-labelledby="life-title">
+        <details className="panel">
+          <summary className="panel-summary"><span><h2 id="life-title">{ui.lifeTitle[lang]}</h2><small>{ui.lifeSub[lang]}</small></span><span className="panel-plus" aria-hidden="true">+</span></summary>
+          <div className="panel-body">
         <div className="life-grid">
           {lifeCards.map((card) => (
             <details key={card.id} className="life-card">
@@ -130,12 +137,14 @@ export function InfoFaqLinks({ lang }: { lang: Locale }) {
             </details>
           ))}
         </div>
+          </div>
+        </details>
       </section>
 
-      <section id="faq" className="section section-alt" aria-labelledby="faq-title">
-        <div className="section-head">
-          <h2 id="faq-title">{ui.faqTitle[lang]}</h2>
-        </div>
+      <section id="faq" className="section panel-section" aria-labelledby="faq-title">
+        <details className="panel">
+          <summary className="panel-summary"><span><h2 id="faq-title">{ui.faqTitle[lang]}</h2></span><span className="panel-plus" aria-hidden="true">+</span></summary>
+          <div className="panel-body">
         <div className="faq-list">
           {faqs.map((item) => (
             <details key={item.id} className="faq-item">
@@ -144,13 +153,14 @@ export function InfoFaqLinks({ lang }: { lang: Locale }) {
             </details>
           ))}
         </div>
+          </div>
+        </details>
       </section>
 
-      <section className="section" aria-labelledby="links-title">
-        <div className="section-head">
-          <h2 id="links-title">{ui.linksTitle[lang]}</h2>
-          <p>{ui.linksSub[lang]}</p>
-        </div>
+      <section className="section panel-section" aria-labelledby="links-title">
+        <details className="panel">
+          <summary className="panel-summary"><span><h2 id="links-title">{ui.linksTitle[lang]}</h2><small>{ui.linksSub[lang]}</small></span><span className="panel-plus" aria-hidden="true">+</span></summary>
+          <div className="panel-body">
         <ul className="link-grid">
           {officialLinks.map((link) => (
             <li key={link.id}>
@@ -164,6 +174,8 @@ export function InfoFaqLinks({ lang }: { lang: Locale }) {
             </li>
           ))}
         </ul>
+          </div>
+        </details>
       </section>
     </>
   );

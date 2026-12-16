@@ -12,13 +12,14 @@ import Journey from "./Journey";
 import Wizard from "./Wizard";
 import { Checklist, Timeline } from "./ChecklistTimeline";
 import { InfoFaqLinks, Quiz } from "./QuizInfo";
-import { LOCALES, SITE_URL, ui, type Locale } from "@/lib/content";
+import { LOCALES, SITE_URL, stages, ui, type Locale } from "@/lib/content";
 import { quiz } from "@/lib/content-more";
 
 const STORAGE_KEY = "malaysia-student-journey:v1";
 
 interface SavedState {
   lang: Locale;
+  theme: "light" | "dark";
   completed: string[];
   checklist: string[];
   quizAnswers: Record<string, number>;
@@ -27,6 +28,7 @@ interface SavedState {
 
 const DEFAULT_STATE: SavedState = {
   lang: "en",
+  theme: "light",
   completed: [],
   checklist: [],
   quizAnswers: {},
@@ -43,6 +45,7 @@ function parseSaved(raw: string | null): SavedState {
     const parsed = JSON.parse(raw) as Partial<SavedState>;
     return {
       lang: isLocale(parsed.lang) ? parsed.lang : "en",
+      theme: parsed.theme === "dark" ? "dark" : "light",
       completed: Array.isArray(parsed.completed) ? parsed.completed : [],
       checklist: Array.isArray(parsed.checklist) ? parsed.checklist : [],
       quizAnswers:
@@ -108,6 +111,18 @@ export default function JourneyApp() {
   );
 
   useEffect(() => {
+    const openPanel = (event: MouseEvent) => {
+      const anchor = (event.target as HTMLElement).closest<HTMLAnchorElement>('a[href^="#"]');
+      if (!anchor) return;
+      const target = document.querySelector(anchor.getAttribute("href") ?? "");
+      const panel = target instanceof HTMLDetailsElement ? target : target?.querySelector<HTMLDetailsElement>("details.panel") ?? target?.closest("details");
+      if (panel) panel.open = true;
+    };
+    document.addEventListener("click", openPanel);
+    return () => document.removeEventListener("click", openPanel);
+  }, []);
+
+  useEffect(() => {
     document.documentElement.lang = lang === "ur" ? "ur" : "en";
     document.documentElement.dir = dir;
   }, [lang, dir]);
@@ -147,7 +162,7 @@ export default function JourneyApp() {
   )}`;
 
   return (
-    <div className="app" dir={dir} lang={lang === "ur" ? "ur" : "en"}>
+    <div className="app" data-theme={state.theme} dir={dir} lang={lang === "ur" ? "ur" : "en"}>
       <a className="skip-link" href="#main">
         {ui.skip[lang]}
       </a>
@@ -183,6 +198,17 @@ export default function JourneyApp() {
             </button>
           ))}
         </div>
+        <button
+          type="button"
+          className="theme-toggle"
+          aria-label={ui.theme[lang]}
+          aria-pressed={state.theme === "dark"}
+          onClick={() =>
+            setState((s) => ({ ...s, theme: s.theme === "dark" ? "light" : "dark" }))
+          }
+        >
+          <span aria-hidden="true">{state.theme === "dark" ? "☀" : "☾"}</span>
+        </button>
       </header>
 
       <main id="main">
@@ -192,14 +218,24 @@ export default function JourneyApp() {
             <h1 className="fade-up delay-1">{ui.heroTitle[lang]}</h1>
             <p className="hero-sub fade-up delay-2">{ui.heroSub[lang]}</p>
             <div className="hero-actions fade-up delay-3">
-              <a className="btn btn-gold" href="#journey">
-                {ui.begin[lang]}
-              </a>
-              <a className="btn btn-ghost" href="#wizard">
+              <a className="btn btn-gold" href="#wizard">
                 {ui.whereAmI[lang]}
               </a>
+              <a className="btn btn-ghost" href="#journey">
+                {ui.begin[lang]}
+              </a>
             </div>
-            <p className="hero-note fade-up delay-3">{ui.heroNote[lang]}</p>
+            <p className="hero-progress fade-up delay-3">
+              {state.completed.length} {ui.of[lang]} {stages.length} {ui.done[lang]}
+              {state.completed.length < stages.length
+                ? ` · ${ui.yourNextStep[lang]}: ${stages.find((stage) => !state.completed.includes(stage.id))?.title[lang]}`
+                : ` · ✓ ${ui.completed[lang]}`}
+            </p>
+            <nav className="tools-row fade-up delay-3" aria-label={ui.tools[lang]}>
+              <a href="#checklist"><span aria-hidden="true">✓</span>{ui.navChecklist[lang]}</a>
+              <a href="#timeline"><span aria-hidden="true">◷</span>{ui.navTimeline[lang]}</a>
+              <a href="#quiz"><span aria-hidden="true">?</span>{ui.navQuiz[lang]}</a>
+            </nav>
           </div>
           <svg
             className="skyline"
@@ -258,6 +294,12 @@ export default function JourneyApp() {
         <p className="footer-small">{ui.footerDisclaimer[lang]}</p>
         <p className="footer-small">{ui.lastChecked[lang]}</p>
       </footer>
+      <nav className="bottom-nav" aria-label={ui.tools[lang]}>
+        <a href="#journey">{ui.navJourney[lang]}</a>
+        <a href="#checklist">{ui.navChecklist[lang]}</a>
+        <a href="#wizard">{ui.whereAmI[lang]}</a>
+        <a href="#quiz">{ui.navQuiz[lang]}</a>
+      </nav>
     </div>
   );
 }
