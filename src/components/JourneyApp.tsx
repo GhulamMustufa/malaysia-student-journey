@@ -1,0 +1,262 @@
+"use client";
+
+import {
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  useSyncExternalStore,
+} from "react";
+import Journey from "./Journey";
+import Wizard from "./Wizard";
+import { Checklist, Timeline } from "./ChecklistTimeline";
+import { InfoFaqLinks, Quiz } from "./QuizInfo";
+import { LOCALES, SITE_URL, ui, type Locale } from "@/lib/content";
+import { quiz } from "@/lib/content-more";
+
+const STORAGE_KEY = "malaysia-student-journey:v1";
+
+interface SavedState {
+  lang: Locale;
+  completed: string[];
+  checklist: string[];
+  quizAnswers: Record<string, number>;
+  bestScore: number;
+}
+
+const DEFAULT_STATE: SavedState = {
+  lang: "en",
+  completed: [],
+  checklist: [],
+  quizAnswers: {},
+  bestScore: 0,
+};
+
+function isLocale(value: unknown): value is Locale {
+  return value === "en" || value === "ur" || value === "roman";
+}
+
+function parseSaved(raw: string | null): SavedState {
+  if (!raw) return DEFAULT_STATE;
+  try {
+    const parsed = JSON.parse(raw) as Partial<SavedState>;
+    return {
+      lang: isLocale(parsed.lang) ? parsed.lang : "en",
+      completed: Array.isArray(parsed.completed) ? parsed.completed : [],
+      checklist: Array.isArray(parsed.checklist) ? parsed.checklist : [],
+      quizAnswers:
+        parsed.quizAnswers && typeof parsed.quizAnswers === "object"
+          ? parsed.quizAnswers
+          : {},
+      bestScore: typeof parsed.bestScore === "number" ? parsed.bestScore : 0,
+    };
+  } catch {
+    /* Corrupt storage: start fresh. */
+    return DEFAULT_STATE;
+  }
+}
+
+function subscribeToStorage(onChange: () => void) {
+  window.addEventListener("storage", onChange);
+  return () => window.removeEventListener("storage", onChange);
+}
+
+function readStorage(): string | null {
+  try {
+    return window.localStorage.getItem(STORAGE_KEY);
+  } catch {
+    return null;
+  }
+}
+
+export default function JourneyApp() {
+  /* Saved progress is an external store (localStorage). The server snapshot
+     is empty, so SSR renders defaults and the client then adopts saved
+     language/progress without a hydration mismatch. */
+  const savedRaw = useSyncExternalStore(subscribeToStorage, readStorage, () => null);
+  const savedState = useMemo(() => parseSaved(savedRaw), [savedRaw]);
+  const [override, setOverride] = useState<SavedState | null>(null);
+  const state = override ?? savedState;
+  const stateRef = useRef(state);
+  useEffect(() => {
+    stateRef.current = state;
+  }, [state]);
+
+  const [selectedStage, setSelectedStage] = useState("choose");
+
+  const lang = state.lang;
+  const dir = LOCALES.find((l) => l.id === lang)?.dir ?? "ltr";
+
+  /* Every update persists immediately; switching language never resets
+     journey/checklist/quiz progress. */
+  const setState = useCallback(
+    (updater: SavedState | ((prev: SavedState) => SavedState)) => {
+      const next =
+        typeof updater === "function"
+          ? (updater as (prev: SavedState) => SavedState)(stateRef.current)
+          : updater;
+      stateRef.current = next;
+      setOverride(next);
+      try {
+        window.localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+      } catch {
+        /* Storage full/blocked: the guide still works for this visit. */
+      }
+    },
+    [],
+  );
+
+  useEffect(() => {
+    document.documentElement.lang = lang === "ur" ? "ur" : "en";
+    document.documentElement.dir = dir;
+  }, [lang, dir]);
+
+  const toggleIn = useCallback((key: "completed" | "checklist", id: string) => {
+    setState((s) => ({
+      ...s,
+      [key]: s[key].includes(id)
+        ? s[key].filter((x) => x !== id)
+        : [...s[key], id],
+    }));
+  }, [setState]);
+
+  const answerQuiz = useCallback((id: string, index: number) => {
+    setState((s) => {
+      const quizAnswers = { ...s.quizAnswers, [id]: index };
+      const score = quiz.reduce(
+        (sum, q) => sum + (quizAnswers[q.id] === q.answer ? 1 : 0),
+        0,
+      );
+      return { ...s, quizAnswers, bestScore: Math.max(s.bestScore, score) };
+    });
+  }, [setState]);
+
+  const goToStage = useCallback((stageId: string) => {
+    setSelectedStage(stageId);
+    document
+      .getElementById("journey")
+      ?.scrollIntoView({ behavior: "smooth", block: "start" });
+  }, []);
+
+  const shareHref = `https://wa.me/?text=${encodeURIComponent(
+    `${ui.shareText[lang]} ${SITE_URL}`,
+  )}`;
+  const reportHref = `mailto:ghulammustafa.mf@gmail.com?subject=${encodeURIComponent(
+    "Malaysia Student Journey — mistake report",
+  )}`;
+
+  return (
+    <div className="app" dir={dir} lang={lang === "ur" ? "ur" : "en"}>
+      <a className="skip-link" href="#main">
+        {ui.skip[lang]}
+      </a>
+
+      <header className="site-header">
+        <a className="brand" href="#top" aria-label="Malaysia Student Journey">
+          <span className="brand-mark" aria-hidden="true">
+            ✦
+          </span>
+          <span>
+            <strong>Malaysia Student Journey</strong>
+            <small>{ui.brandSub[lang]}</small>
+          </span>
+        </a>
+        <nav className="site-nav" aria-label="Sections">
+          <a href="#journey">{ui.navJourney[lang]}</a>
+          <a href="#checklist">{ui.navChecklist[lang]}</a>
+          <a href="#timeline">{ui.navTimeline[lang]}</a>
+          <a href="#quiz">{ui.navQuiz[lang]}</a>
+          <a href="#faq">{ui.navFaq[lang]}</a>
+        </nav>
+        <div className="lang-toggle" role="group" aria-label={ui.language[lang]}>
+          {LOCALES.map((locale) => (
+            <button
+              key={locale.id}
+              type="button"
+              aria-pressed={lang === locale.id}
+              className={lang === locale.id ? "active" : undefined}
+              onClick={() => setState((s) => ({ ...s, lang: locale.id }))}
+            >
+              {locale.label}
+            </button>
+          ))}
+        </div>
+      </header>
+
+      <main id="main">
+        <section className="hero" id="top">
+          <div className="hero-inner">
+            <p className="eyebrow fade-up">{ui.heroEyebrow[lang]}</p>
+            <h1 className="fade-up delay-1">{ui.heroTitle[lang]}</h1>
+            <p className="hero-sub fade-up delay-2">{ui.heroSub[lang]}</p>
+            <div className="hero-actions fade-up delay-3">
+              <a className="btn btn-gold" href="#journey">
+                {ui.begin[lang]}
+              </a>
+              <a className="btn btn-ghost" href="#wizard">
+                {ui.whereAmI[lang]}
+              </a>
+            </div>
+            <p className="hero-note fade-up delay-3">{ui.heroNote[lang]}</p>
+          </div>
+          <svg
+            className="skyline"
+            viewBox="0 0 1200 160"
+            preserveAspectRatio="none"
+            aria-hidden="true"
+            focusable="false"
+          >
+            <path
+              d="M0 160 L0 120 L60 120 L60 90 L110 90 L110 130 L170 130 L170 70 L205 70 L205 130 L260 130 L260 100 L320 100 L320 140 L390 140 L390 60 L405 20 L420 60 L420 140 L480 140 L480 95 L540 95 L540 135 L610 135 L610 80 L650 80 L650 135 L720 135 L720 105 L780 105 L780 145 L850 145 L850 55 L865 15 L880 55 L880 145 L950 145 L950 90 L1010 90 L1010 130 L1080 130 L1080 75 L1130 75 L1130 125 L1200 125 L1200 160 Z"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.5"
+            />
+            <line x1="405" y1="20" x2="405" y2="4" stroke="currentColor" strokeWidth="1.5" />
+            <line x1="865" y1="15" x2="865" y2="2" stroke="currentColor" strokeWidth="1.5" />
+          </svg>
+        </section>
+
+        <Journey
+          lang={lang}
+          selected={selectedStage}
+          onSelect={setSelectedStage}
+          completed={state.completed}
+          onToggleComplete={(id) => toggleIn("completed", id)}
+        />
+        <Wizard lang={lang} onGoToStage={goToStage} />
+        <Checklist
+          lang={lang}
+          checked={state.checklist}
+          onToggle={(id) => toggleIn("checklist", id)}
+          onReset={() => setState((s) => ({ ...s, checklist: [] }))}
+        />
+        <Timeline lang={lang} />
+        <Quiz
+          lang={lang}
+          answers={state.quizAnswers}
+          best={state.bestScore}
+          onAnswer={answerQuiz}
+          onReset={() => setState((s) => ({ ...s, quizAnswers: {} }))}
+        />
+        <InfoFaqLinks lang={lang} />
+      </main>
+
+      <footer className="site-footer">
+        <div className="footer-actions">
+          <a className="btn btn-gold" href={shareHref} target="_blank" rel="noopener noreferrer">
+            {ui.shareWhatsApp[lang]}
+          </a>
+          <a className="btn btn-ghost" href={reportHref}>
+            {ui.reportMistake[lang]}
+          </a>
+        </div>
+        <p>{ui.footerBuilt[lang]}</p>
+        <p>{ui.footerOriginal[lang]}</p>
+        <p className="footer-small">{ui.footerDisclaimer[lang]}</p>
+        <p className="footer-small">{ui.lastChecked[lang]}</p>
+      </footer>
+    </div>
+  );
+}

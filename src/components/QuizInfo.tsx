@@ -1,0 +1,148 @@
+"use client";
+
+import { officialLinks, ui, type Locale } from "@/lib/content";
+import { faqs, infoCards, quiz } from "@/lib/content-more";
+
+interface QuizProps {
+  lang: Locale;
+  answers: Record<string, number>;
+  best: number;
+  onAnswer: (id: string, index: number) => void;
+  onReset: () => void;
+}
+
+export function Quiz({ lang, answers, best, onAnswer, onReset }: QuizProps) {
+  const score = quiz.reduce(
+    (sum, q) => sum + (answers[q.id] === q.answer ? 1 : 0),
+    0,
+  );
+  const answered = Object.keys(answers).length;
+
+  return (
+    <section id="quiz" className="section" aria-labelledby="quiz-title">
+      <div className="section-head">
+        <h2 id="quiz-title">{ui.quizTitle[lang]}</h2>
+        <p>{ui.quizSub[lang]}</p>
+      </div>
+
+      <div className="progress-row">
+        <span>
+          {ui.score[lang]}: {score}/{quiz.length} · {ui.best[lang]}: {best}/{quiz.length}
+          {answered > 0 ? ` · ${answered}/${quiz.length}` : ""}
+        </span>
+        <button type="button" className="text-btn" onClick={onReset}>
+          {ui.reset[lang]}
+        </button>
+      </div>
+
+      <div className="quiz-list">
+        {quiz.map((q, qi) => {
+          const chosen = answers[q.id];
+          const hasAnswered = typeof chosen === "number";
+          return (
+            <fieldset key={q.id} className="quiz-card">
+              <legend>
+                {qi + 1}. {q.question[lang]}
+              </legend>
+              <div className="quiz-options">
+                {q.options[lang].map((option, oi) => {
+                  const isChosen = chosen === oi;
+                  const isRight = q.answer === oi;
+                  const cls = hasAnswered
+                    ? isRight
+                      ? "quiz-option right"
+                      : isChosen
+                        ? "quiz-option wrong"
+                        : "quiz-option"
+                    : "quiz-option";
+                  return (
+                    <button
+                      key={option}
+                      type="button"
+                      className={cls}
+                      aria-pressed={isChosen}
+                      onClick={() => onAnswer(q.id, oi)}
+                    >
+                      {option}
+                      {hasAnswered && isRight ? " ✓" : ""}
+                      {hasAnswered && isChosen && !isRight ? " ✕" : ""}
+                    </button>
+                  );
+                })}
+              </div>
+              {hasAnswered ? (
+                <p className="quiz-explain" aria-live="polite">
+                  <strong>{chosen === q.answer ? ui.correct[lang] : ui.notQuite[lang]}</strong>{" "}
+                  {q.explanation[lang]}
+                </p>
+              ) : null}
+            </fieldset>
+          );
+        })}
+      </div>
+    </section>
+  );
+}
+
+export function InfoFaqLinks({ lang }: { lang: Locale }) {
+  return (
+    <>
+      <section className="section section-alt" aria-labelledby="good-title">
+        <div className="section-head">
+          <h2 id="good-title">{ui.goodTitle[lang]}</h2>
+          <p>{ui.goodSub[lang]}</p>
+        </div>
+        <div className="card-grid">
+          {infoCards.map((card) => {
+            const link = officialLinks.find((l) => l.id === card.linkId);
+            return (
+              <article key={card.id} className="info-card">
+                <h3>{card.title[lang]}</h3>
+                <p>{card.body[lang]}</p>
+                {link ? (
+                  <a href={link.href} target="_blank" rel="noopener noreferrer">
+                    {ui.officialSource[lang]}: {link.title[lang]} ↗
+                  </a>
+                ) : null}
+              </article>
+            );
+          })}
+        </div>
+      </section>
+
+      <section id="faq" className="section" aria-labelledby="faq-title">
+        <div className="section-head">
+          <h2 id="faq-title">{ui.faqTitle[lang]}</h2>
+        </div>
+        <div className="faq-list">
+          {faqs.map((item) => (
+            <details key={item.id} className="faq-item">
+              <summary>{item.q[lang]}</summary>
+              <p>{item.a[lang]}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+
+      <section className="section section-alt" aria-labelledby="links-title">
+        <div className="section-head">
+          <h2 id="links-title">{ui.linksTitle[lang]}</h2>
+          <p>{ui.linksSub[lang]}</p>
+        </div>
+        <ul className="link-grid">
+          {officialLinks.map((link) => (
+            <li key={link.id}>
+              <a className="link-card" href={link.href} target="_blank" rel="noopener noreferrer">
+                <span className="link-title">
+                  {link.title[lang]} <span aria-hidden="true">↗</span>
+                </span>
+                <span className="link-desc">{link.desc[lang]}</span>
+                <span className="link-domain">{new URL(link.href).hostname}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    </>
+  );
+}
