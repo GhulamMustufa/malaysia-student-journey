@@ -1444,3 +1444,44 @@ main .section.panel-section { padding-block: .3rem; }
   .panel-body { padding: 0 .95rem .85rem; }
   .info-card p, .life-card li, .faq-item p, .quiz-explain { font-size: .92rem; }
 }
+
+/* ---------- Compare selected state + filter dropdowns v14 ---------- */
+/* Old .uni-actions button.active painted the whole button green (square,
+   unreadable label). Selected = filled circle only, like the other icons. */
+.uni-actions button.icon-btn.active { background: none; color: var(--gold-text); }
+.icon-btn.active small { color: var(--gold-text); font-weight: 800; }
+.icon-btn.active:hover span, .icon-btn.active:active span { background: var(--gold-soft); }
+.icon-btn:focus-visible { outline-offset: 2px; border-radius: 12px; }
+.icon-btn:disabled { opacity: .45; cursor: not-allowed; }
+.icon-btn:disabled:hover span { transform: none; background: var(--card); }
+.uni-compare-grid div { position: relative; }
+.uni-compare-remove {
+  position: absolute; top: -0.35rem; inset-inline-end: 0;
+  width: 32px; height: 32px; border-radius: 999px; cursor: pointer;
+  border: 1px solid var(--border); background: var(--card); color: var(--muted);
+  font-size: .95rem; line-height: 1; display: grid; place-items: center;
+}
+.uni-compare-remove:hover { color: var(--text); border-color: var(--gold); }
+
+/* Custom chevron, clear of the edge; single focus ring (no double outline). */
+.uni-filters select {
+  appearance: none; -webkit-appearance: none;
+  padding-inline-end: 2.3rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%230a4f40' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right .8rem center;
+  cursor: pointer;
+}
+[dir="rtl"] .uni-filters select { background-position: left .8rem center; }
+.app[data-theme="dark"] .uni-filters select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%236fd3b4' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+}
+.uni-filters select:focus-visible, .uni-search:focus-visible, .date-input:focus-visible {
+  outline: none; border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(10, 79, 64, .22);
+}
+.app[data-theme="dark"] .uni-filters select:focus-visible,
+.app[data-theme="dark"] .uni-search:focus-visible,
+.app[data-theme="dark"] .date-input:focus-visible {
+  box-shadow: 0 0 0 3px rgba(76, 194, 160, .28);
+}
