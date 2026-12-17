@@ -373,9 +373,8 @@ export default function JourneyApp() {
             {ui.reportMistake[lang]}
           </a>
         </div>
-        <p>{ui.footerBuilt[lang]}</p>
         <p className="footer-website">
-          {ui.footerWebsite[lang]}{" "}
+          {ui.footerBuilt[lang]}{" "}
           <a href="https://ghulam-mustafa.com" target="_blank" rel="noopener noreferrer" dir="ltr">
             ghulam-mustafa.com
           </a>

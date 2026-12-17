@@ -169,14 +169,9 @@ export const ui = {
   assistCall: { en: "Call", ur: "کال کریں", roman: "Call karein" },
   assistWhatsApp: { en: "WhatsApp", ur: "واٹس ایپ", roman: "WhatsApp" },
   footerBuilt: {
-    en: "Built by Ghulam Mustafa as a free community project.",
-    ur: "غلام مصطفیٰ نے اسے مفت کمیونٹی منصوبے کے طور پر بنایا۔",
-    roman: "Ghulam Mustafa ne isay free community project ke tor par banaya.",
-  },
-  footerWebsite: {
-    en: "Built by Ghulam Mustafa —",
-    ur: "غلام مصطفیٰ نے بنایا —",
-    roman: "Ghulam Mustafa ne banaya —",
+    en: "Built by Ghulam Mustafa as a free community project —",
+    ur: "غلام مصطفیٰ نے اسے مفت کمیونٹی منصوبے کے طور پر بنایا —",
+    roman: "Ghulam Mustafa ne isay free community project ke tor par banaya —",
   },
   footerOriginal: {
     en: "Original guide: Syed Faizan Haider.",
