@@ -125,6 +125,7 @@ export default function Universities({ lang }: { lang: Locale }) {
                 type="button"
                 className={`icon-btn${compare.includes(u.id) ? " active" : ""}`}
                 aria-pressed={compare.includes(u.id)}
+                disabled={!compare.includes(u.id) && compare.length >= 3}
                 title={ui.compare[lang]}
                 aria-label={`${ui.compare[lang]} — ${u.short}`}
                 onClick={() => toggleCompare(u.id)}
@@ -148,6 +149,14 @@ export default function Universities({ lang }: { lang: Locale }) {
           <div className="uni-compare-grid">
             {compared.map((u) => (
               <div key={u.id}>
+                <button
+                  type="button"
+                  className="uni-compare-remove"
+                  aria-label={`${{ en: "Remove", ur: "ہٹائیں", roman: "Hatayein" }[lang]} — ${u.short}`}
+                  onClick={() => toggleCompare(u.id)}
+                >
+                  ×
+                </button>
                 <strong>{u.short}</strong>
                 <span>{u.city} · {u.type}</span>
                 <span>{u.fee ?? ui.checkFees[lang]}</span>
