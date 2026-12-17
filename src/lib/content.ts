@@ -28,7 +28,7 @@ export const ui = {
   done: { en: "done", ur: "مکمل", roman: "done" },
   tools: { en: "Quick tools", ur: "فوری ٹولز", roman: "Quick tools" },
   navUniversities: { en: "Universities", ur: "یونیورسٹیاں", roman: "Universities" },
-  uniTitle: { en: "Top 24 universities + fees", ur: "ٹاپ 24 یونیورسٹیاں + فیس", roman: "Top 24 universities + fees" },
+  uniTitle: { en: "35 universities & colleges + fees", ur: "35 یونیورسٹیاں اور کالجز + فیس", roman: "35 universities aur colleges + fees" },
   uniSub: { en: "Official links only. Confirm exact fees before paying.", ur: "صرف سرکاری لنکس۔ فیس شائع شدہ مثالیں ہیں — ادائیگی سے پہلے اپنے پروگرام کی درست فیس تصدیق کریں۔", roman: "Sirf official links. Fees published examples hain — payment se pehle apne programme ki exact fee confirm karein." },
   uniSearch: { en: "Search university or city", ur: "یونیورسٹی یا شہر تلاش کریں", roman: "University ya city search karein" },
   all: { en: "All", ur: "سب", roman: "Sab" },
@@ -41,7 +41,7 @@ export const ui = {
   officialFees: { en: "Official fees", ur: "سرکاری فیس", roman: "Official fees" },
   admissions: { en: "Admissions", ur: "داخلہ", roman: "Admissions" },
   compare: { en: "Compare", ur: "موازنہ", roman: "Compare" },
-  verified: { en: "Checked 16 Dec 2026 · *programme-dependent", ur: "جانچ 16 دسمبر 2026 · *پروگرام کے مطابق", roman: "Checked 16 Dec 2026 · *programme-dependent" },
+  verified: { en: "Checked 16–17 Dec 2026 · *programme-dependent", ur: "جانچ 16 دسمبر 2026 · *پروگرام کے مطابق", roman: "Checked 16–17 Dec 2026 · *programme-dependent" },
   noResults: { en: "No university matches. Clear a filter.", ur: "کوئی یونیورسٹی نہیں ملی۔ فلٹر صاف کریں۔", roman: "Koi university nahi mili. Filter clear karein." },
   heroEyebrow: {
     en: "Free community guide · Last checked 16 Dec 2026",
