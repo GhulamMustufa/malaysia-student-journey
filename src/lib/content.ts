@@ -173,6 +173,11 @@ export const ui = {
     ur: "غلام مصطفیٰ نے اسے مفت کمیونٹی منصوبے کے طور پر بنایا۔",
     roman: "Ghulam Mustafa ne isay free community project ke tor par banaya.",
   },
+  footerWebsite: {
+    en: "Built by Ghulam Mustafa —",
+    ur: "غلام مصطفیٰ نے بنایا —",
+    roman: "Ghulam Mustafa ne banaya —",
+  },
   footerOriginal: {
     en: "Original guide: Syed Faizan Haider.",
     ur: "اصل گائیڈ: سید فیضان حیدر۔",

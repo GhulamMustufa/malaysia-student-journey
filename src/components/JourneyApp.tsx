@@ -374,6 +374,12 @@ export default function JourneyApp() {
           </a>
         </div>
         <p>{ui.footerBuilt[lang]}</p>
+        <p className="footer-website">
+          {ui.footerWebsite[lang]}{" "}
+          <a href="https://ghulam-mustafa.com" target="_blank" rel="noopener noreferrer" dir="ltr">
+            ghulam-mustafa.com
+          </a>
+        </p>
         <p>{ui.footerOriginal[lang]}</p>
         <p className="footer-small">{ui.footerDisclaimer[lang]}</p>
         <p className="footer-small">{ui.lastChecked[lang]}</p>
