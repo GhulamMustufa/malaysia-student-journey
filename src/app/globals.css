@@ -1402,3 +1402,45 @@ h1, h2, .brand strong, .drawer-head strong { letter-spacing: -.01em; }
 .skip-link { color: #ffffff; }
 .app[data-theme="dark"] .skip-link { color: #08120e; }
 .uni-compare, .wizard-option, .quiz-option { border-radius: 12px; }
+
+/* ---------- Typography scale v13 (headings down, tighter cards) ---------- */
+.hero { padding-top: clamp(1.4rem, 4vw, 2.4rem); padding-bottom: .6rem; }
+.hero h1 { font-size: clamp(1.9rem, 5vw, 2.9rem); line-height: 1.12; }
+.hero-sub { font-size: 1.02rem; margin-top: .6rem; }
+.hero-actions { margin-top: 1.1rem; }
+.hero-progress { margin-top: .8rem; font-size: .88rem; }
+.tools-row { margin-top: .9rem; }
+.tools-row a { min-height: 56px; padding: .6rem .4rem; }
+main .section { padding-block: clamp(.8rem, 2vw, 1.2rem); }
+main .section.panel-section { padding-block: .3rem; }
+.section-head { margin-bottom: .7rem; }
+.section-head h2 { font-size: clamp(1.4rem, 2.6vw, 1.85rem); line-height: 1.2; }
+.section-head p { font-size: .92rem; margin-top: .35rem; }
+.panel-summary { padding: .75rem 1.1rem; min-height: 56px; }
+.panel-summary h2 { font-size: clamp(1.15rem, 2.2vw, 1.35rem); line-height: 1.25; }
+.panel-summary small { font-size: .86rem; margin-top: .1rem; }
+.panel-body { padding: 0 1.1rem .95rem; }
+.panel-plus { width: 32px; height: 32px; font-size: 1.1rem; }
+.stage-detail, .wizard-card, .timeline-card { margin-top: 1rem; padding: clamp(.95rem, 3vw, 1.4rem); }
+.stage-detail h3, .wizard-card h3 { font-size: clamp(1.15rem, 2.4vw, 1.4rem); line-height: 1.3; margin-bottom: .5rem; }
+.detail-text { font-size: .97rem; }
+.info-card { padding: 1rem; gap: .45rem; }
+.info-card h3 { font-size: 1.02rem; }
+.info-card p, .life-card li, .faq-item p, .quiz-explain { font-size: .94rem; }
+.uni-card h3 { font-size: 1rem; }
+.faq-item { padding: .25rem 1rem; }
+.faq-item summary { padding: .6rem 0; font-size: .96rem; }
+.link-card { padding: .95rem 1rem; }
+.site-footer { padding: 2rem 1.25rem 2.2rem; font-size: .92rem; }
+.footer-actions { margin-bottom: 1.2rem; }
+.brand strong { font-size: 1rem; }
+.app[lang="ur"] .panel-summary { padding-block: .85rem; }
+.app[lang="ur"] .hero h1, .app[lang="ur"] .section-head h2, .app[lang="ur"] .panel-summary h2 { line-height: 1.9; }
+@media (max-width: 700px) {
+  .hero h1 { font-size: clamp(1.75rem, 8vw, 2rem); }
+  .section-head h2 { font-size: 1.4rem; }
+  .panel-summary { padding: .7rem .95rem; }
+  .panel-summary h2 { font-size: 1.12rem; }
+  .panel-body { padding: 0 .95rem .85rem; }
+  .info-card p, .life-card li, .faq-item p, .quiz-explain { font-size: .92rem; }
+}
