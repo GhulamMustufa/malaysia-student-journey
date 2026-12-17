@@ -28,7 +28,7 @@ export const ui = {
   done: { en: "done", ur: "مکمل", roman: "done" },
   tools: { en: "Quick tools", ur: "فوری ٹولز", roman: "Quick tools" },
   navUniversities: { en: "Universities", ur: "یونیورسٹیاں", roman: "Universities" },
-  uniTitle: { en: "Top 24 universities + fees", ur: "ٹاپ 24 یونیورسٹیاں + فیس", roman: "Top 24 universities + fees" },
+  uniTitle: { en: "35 universities & colleges + fees", ur: "35 یونیورسٹیاں اور کالجز + فیس", roman: "35 universities aur colleges + fees" },
   uniSub: { en: "Official links only. Confirm exact fees before paying.", ur: "صرف سرکاری لنکس۔ فیس شائع شدہ مثالیں ہیں — ادائیگی سے پہلے اپنے پروگرام کی درست فیس تصدیق کریں۔", roman: "Sirf official links. Fees published examples hain — payment se pehle apne programme ki exact fee confirm karein." },
   uniSearch: { en: "Search university or city", ur: "یونیورسٹی یا شہر تلاش کریں", roman: "University ya city search karein" },
   all: { en: "All", ur: "سب", roman: "Sab" },
@@ -41,7 +41,7 @@ export const ui = {
   officialFees: { en: "Official fees", ur: "سرکاری فیس", roman: "Official fees" },
   admissions: { en: "Admissions", ur: "داخلہ", roman: "Admissions" },
   compare: { en: "Compare", ur: "موازنہ", roman: "Compare" },
-  verified: { en: "Checked 16 Dec 2026 · *programme-dependent", ur: "جانچ 16 دسمبر 2026 · *پروگرام کے مطابق", roman: "Checked 16 Dec 2026 · *programme-dependent" },
+  verified: { en: "Checked 16–17 Dec 2026 · *programme-dependent", ur: "جانچ 16 دسمبر 2026 · *پروگرام کے مطابق", roman: "Checked 16–17 Dec 2026 · *programme-dependent" },
   noResults: { en: "No university matches. Clear a filter.", ur: "کوئی یونیورسٹی نہیں ملی۔ فلٹر صاف کریں۔", roman: "Koi university nahi mili. Filter clear karein." },
   heroEyebrow: {
     en: "Free community guide · Last checked 16 Dec 2026",
@@ -149,6 +149,25 @@ export const ui = {
     roman: "Malaysia Student Journey — university application se Student Pass tak free guide, English, Urdu aur Roman Urdu mein:",
   },
   reportMistake: { en: "Report a mistake", ur: "غلطی کی اطلاع دیں", roman: "Ghalti report karein" },
+  assistEyebrow: {
+    en: "Free support · No service charges",
+    ur: "مفت مدد · کوئی سروس فیس نہیں",
+    roman: "Free support · Koi service charges nahi",
+  },
+  assistTitle: {
+    en: "Admission and visa assistance",
+    ur: "داخلہ اور ویزا میں مدد",
+    roman: "Admission aur visa mein madad",
+  },
+  assistBody: {
+    en: "You can send me your academic profile and preferences. I can help you shortlist suitable universities, understand the application steps and follow the process through to the visa stage. There are no service charges for my support; all university payments are made directly to the university. I will also help you access discounts wherever available.",
+    ur: "آپ مجھے اپنا تعلیمی پروفائل اور ترجیحات بھیج سکتے ہیں۔ میں مناسب یونیورسٹیوں کی شارٹ لسٹ بنانے، درخواست کے مراحل سمجھنے اور ویزا کے مرحلے تک پورے عمل میں آپ کی رہنمائی کر سکتا ہوں۔ میری مدد کی کوئی سروس فیس نہیں ہے؛ یونیورسٹی کی تمام ادائیگیاں براہِ راست یونیورسٹی کو کی جاتی ہیں۔ جہاں دستیاب ہو، وہاں ڈسکاؤنٹ حاصل کرنے میں بھی میں آپ کی مدد کروں گا۔",
+    roman: "Aap mujhe apna academic profile aur preferences bhej sakte hain. Main suitable universities shortlist karne, application steps samajhne aur visa stage tak poore process mein aap ki rehnumai kar sakta hoon. Meri support ki koi service charges nahi hain; university ki tamam payments seedha university ko ki jati hain. Jahan available ho, wahan discounts hasil karne mein bhi main aap ki madad karoon ga.",
+  },
+  assistPakistan: { en: "Pakistan", ur: "پاکستان", roman: "Pakistan" },
+  assistMalaysia: { en: "Malaysia", ur: "ملائیشیا", roman: "Malaysia" },
+  assistCall: { en: "Call", ur: "کال کریں", roman: "Call karein" },
+  assistWhatsApp: { en: "WhatsApp", ur: "واٹس ایپ", roman: "WhatsApp" },
   footerBuilt: {
     en: "Built by Ghulam Mustafa as a free community project.",
     ur: "غلام مصطفیٰ نے اسے مفت کمیونٹی منصوبے کے طور پر بنایا۔",

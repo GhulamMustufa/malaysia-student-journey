@@ -307,6 +307,45 @@ export default function JourneyApp() {
           onToggleComplete={(id) => toggleIn("completed", id)}
         />
         <Universities lang={lang} />
+
+        <section className="section assist-section" aria-labelledby="assist-title">
+          <div className="assist-card">
+            <p className="eyebrow">{ui.assistEyebrow[lang]}</p>
+            <h2 id="assist-title">{ui.assistTitle[lang]}</h2>
+            <p className="assist-body">{ui.assistBody[lang]}</p>
+            <div className="assist-contacts">
+              {[
+                { label: ui.assistPakistan[lang], display: "+92 331 0077865", tel: "+923310077865", wa: "923310077865" },
+                { label: ui.assistMalaysia[lang], display: "+60 11-2116 4158", tel: "+601121164158", wa: "601121164158" },
+              ].map((c) => (
+                <div className="assist-contact" key={c.tel}>
+                  <p className="assist-contact-label">
+                    {c.label}{" · "}<span dir="ltr">{c.display}</span>
+                  </p>
+                  <div className="assist-actions">
+                    <a
+                      className="btn btn-gold assist-btn"
+                      href={`https://wa.me/${c.wa}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`${ui.assistWhatsApp[lang]} — ${c.label} ${c.display}`}
+                    >
+                      {ui.assistWhatsApp[lang]}
+                    </a>
+                    <a
+                      className="btn btn-ghost assist-btn"
+                      href={`tel:${c.tel}`}
+                      aria-label={`${ui.assistCall[lang]} — ${c.label} ${c.display}`}
+                    >
+                      {ui.assistCall[lang]}
+                    </a>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
         <Wizard lang={lang} onGoToStage={goToStage} />
         <Checklist
           lang={lang}
