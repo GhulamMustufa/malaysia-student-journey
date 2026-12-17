@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Manrope, Noto_Nastaliq_Urdu, Playfair_Display } from "next/font/google";
 import "./globals.css";
 import { SITE_URL } from "@/lib/content";
+import { Analytics } from "@vercel/analytics/next";
 
 const serif = Playfair_Display({
   subsets: ["latin"],
@@ -62,7 +63,10 @@ export default function RootLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en" className={`${serif.variable} ${sans.variable} ${nastaliq.variable}`}>
-      <body>{children}</body>
+      <body>
+        {children}
+        <Analytics />
+      </body>
     </html>
   );
 }

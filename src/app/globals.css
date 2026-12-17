@@ -1508,3 +1508,20 @@ main .section.panel-section { padding-block: .3rem; }
   .assist-contacts { grid-template-columns: 1fr; }
   .assist-actions .assist-btn { flex: 1; }
 }
+
+/* ---------- Footer website credit v16 ---------- */
+.footer-website { font-size: .92rem; }
+.footer-website a {
+  color: var(--gold-text);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+  overflow-wrap: anywhere;
+}
+.footer-website a:hover { text-decoration-thickness: 2px; }
+.footer-website a:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+  border-radius: 3px;
+}
