@@ -149,6 +149,25 @@ export const ui = {
     roman: "Malaysia Student Journey — university application se Student Pass tak free guide, English, Urdu aur Roman Urdu mein:",
   },
   reportMistake: { en: "Report a mistake", ur: "غلطی کی اطلاع دیں", roman: "Ghalti report karein" },
+  assistEyebrow: {
+    en: "Free support · No service charges",
+    ur: "مفت مدد · کوئی سروس فیس نہیں",
+    roman: "Free support · Koi service charges nahi",
+  },
+  assistTitle: {
+    en: "Admission and visa assistance",
+    ur: "داخلہ اور ویزا میں مدد",
+    roman: "Admission aur visa mein madad",
+  },
+  assistBody: {
+    en: "You can send me your academic profile and preferences. I can help you shortlist suitable universities, understand the application steps and follow the process through to the visa stage. There are no service charges for my support; all university payments are made directly to the university. I will also help you access discounts wherever available.",
+    ur: "آپ مجھے اپنا تعلیمی پروفائل اور ترجیحات بھیج سکتے ہیں۔ میں مناسب یونیورسٹیوں کی شارٹ لسٹ بنانے، درخواست کے مراحل سمجھنے اور ویزا کے مرحلے تک پورے عمل میں آپ کی رہنمائی کر سکتا ہوں۔ میری مدد کی کوئی سروس فیس نہیں ہے؛ یونیورسٹی کی تمام ادائیگیاں براہِ راست یونیورسٹی کو کی جاتی ہیں۔ جہاں دستیاب ہو، وہاں ڈسکاؤنٹ حاصل کرنے میں بھی میں آپ کی مدد کروں گا۔",
+    roman: "Aap mujhe apna academic profile aur preferences bhej sakte hain. Main suitable universities shortlist karne, application steps samajhne aur visa stage tak poore process mein aap ki rehnumai kar sakta hoon. Meri support ki koi service charges nahi hain; university ki tamam payments seedha university ko ki jati hain. Jahan available ho, wahan discounts hasil karne mein bhi main aap ki madad karoon ga.",
+  },
+  assistPakistan: { en: "Pakistan", ur: "پاکستان", roman: "Pakistan" },
+  assistMalaysia: { en: "Malaysia", ur: "ملائیشیا", roman: "Malaysia" },
+  assistCall: { en: "Call", ur: "کال کریں", roman: "Call karein" },
+  assistWhatsApp: { en: "WhatsApp", ur: "واٹس ایپ", roman: "WhatsApp" },
   footerBuilt: {
     en: "Built by Ghulam Mustafa as a free community project.",
     ur: "غلام مصطفیٰ نے اسے مفت کمیونٹی منصوبے کے طور پر بنایا۔",
